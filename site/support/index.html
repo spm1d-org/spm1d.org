@@ -7,6 +7,7 @@
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1.25rem; color: #222; line-height: 1.5; }
   h1 { font-size: 2rem; }
+  pre { background: #f6f6f6; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
   a.home { color: #777; text-decoration: none; font-size: 0.95rem; }
 </style>
 <link rel="stylesheet" href="../menu.css">
@@ -23,26 +24,59 @@
 <li><a href="../contributing/">Contributing</a></li>
 <li class="sep" role="separator"></li>
 <li><a href="../support/">Support</a></li>
+<li><a href="../webinars/">Webinars</a></li>
 </ul>
 </details>
 
 <a class="home" href="../">&larr; spm1d</a>
 <h1>Support</h1>
+<p>Email support is unavailable.</p>
+<br>
 
-<h2>Bug reports</h2>
-<p>If spm1d produces an error or a result you believe is wrong, please open an
-issue in the repository of the version you are using, with a minimal example
-that reproduces it:</p>
+<h2 id="questions">Questions and discussion</h2>
+<p>Please ask questions about spm1d.org packages in the free support forum: <a href="https://github.com/spm1d-support/free-support/issues">spm1d-support/free-support</a> (<b>New issue</b> &rarr; <b>Ask a question</b>). The forum is public.</p>
+<br>
+
+<h2 id="bug-reports">Bug reports</h2>
+<p>If any spm1d.org package produces an error, warning or a result you believe is wrong, please report it along with a minimal example that reproduces it.</p>
+<p>Before submitting a bug report please read the <a href="#bug-report-guidelines">bug report guidelines</a> below.</p>
 <ul>
-<li>spm1d 0.4 (Python): <a href="https://github.com/0todd0000/spm1d-v0.4/issues">spm1d-v0.4/issues</a></li>
-<li>spm1d 0.4 (MATLAB): <a href="https://github.com/0todd0000/spm1d-matlab-v0.4/issues">spm1d-matlab-v0.4/issues</a></li>
-<li>rft1d: <a href="https://github.com/0todd0000/rft1d/issues">rft1d/issues</a></li>
-<li>power1d: <a href="https://github.com/0todd0000/power1d/issues">power1d/issues</a></li>
+<li>spm1d 0.5 (Python): <a href="https://github.com/spm1d-org/spm1d-v0.5/issues">spm1d-v0.5/issues</a></li>
+<li>spm1d 0.4 (Python): <a href="https://github.com/spm1d-org/spm1d-v0.4/issues">spm1d-v0.4/issues</a></li>
+<li>spm1d 0.4 (MATLAB): <a href="https://github.com/spm1d-org/spm1d-matlab-v0.4/issues">spm1d-matlab-v0.4/issues</a></li>
+<li>rft1d: <a href="https://github.com/spm1d-org/rft1d/issues">rft1d/issues</a></li>
+<li>power1d: <a href="https://github.com/spm1d-org/power1d/issues">power1d/issues</a></li>
 <li>registration1d: <a href="https://github.com/spm1d-org/registration1d/issues">registration1d/issues</a></li>
 </ul>
 
-<h2>Supporting development</h2>
-<p>Contributions are welcome; please see the <a href="../contributing/">contributing guidelines</a>.</p>
+<h3 id="bug-report-guidelines">Bug report guidelines</h3>
+<p>Acceptable bug reports include:</p>
+<ul>
+<li><b>an unexpected error</b>: an error that an spm1d.org package does <i>not</i> raise deliberately. Errors raised deliberately, with a message that explains how to avoid them, are <i>not</i> bugs.</li>
+<li><b>an unexpected warning</b>: a warning that does <i>not</i> signal documented behavior.</li>
+<li><b>an unexpected result</b>: you can prove that an spm1d output, error or warning is incorrect.</li>
+</ul>
+<p>Copy-and-paste output text if relevant. Do <i>not</i> take screenshots of text.</p>
+<p>Figure images or screenshots are fine.</p>
+
+<h3 id="before-opening-a-bug-report">Before opening a bug report</h3>
+<ol>
+<li>Check that you are on the current version.</li>
+<li>Search existing bug reports (both open and closed) for similar reports.</li>
+<li>Create a minimal reproducible example. The example must be complete, self-contained and as short as possible. Do not attach your own data; instead use a built-in dataset or create random data that demonstrate the problem.</li>
+</ol>
+
+<h3 id="configuration-details">Configuration details</h3>
+<p>When opening a bug issue you will be prompted for configuration information. Configuration information can be obtained from all spm1d.org packages using:</p>
+<pre><code>&lt;package&gt;.get_config()
+</code></pre>
+<p>For example:</p>
+<pre><code>spm1d.get_config()
+</code></pre>
+<br>
+
+<h2 id="feature-requests">Feature requests</h2>
+<p>Please submit feature requests using the <b>Feature request</b> form in the issue tracker of the relevant package (<b>New issue</b> &rarr; <b>Feature request</b>). Describe what you want to do and/or the feature. Please do not submit requests for non-Python support (MATLAB, R, etc.).</p>
 
 </body>
 </html>
