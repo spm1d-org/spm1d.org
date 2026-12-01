@@ -12,14 +12,17 @@
   .menu { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 2rem 1rem; margin: 2rem 0; }
   .menu .item { display: flex; flex-direction: column; gap: 0.4rem; }
   .menu .button { flex: 1; display: block; padding: 1.2rem 1.25rem; color: #fff; text-decoration: none; border-radius: 8px; }
-  .menu .item:nth-child(1) .button { background: #1f4e79; }
-  .menu .item:nth-child(2) .button { background: #922913; }
-  .menu .item:nth-child(3) .button { background: #E9A14D; }
-  .menu .item:nth-child(4) .button { background: #1f4e79; }
-  .menu .item:nth-child(5) .button { background: #922913; }
-  .menu .item:nth-child(6) { grid-column: 1; }
-  .menu .item:nth-child(6) .button { background: #333333; }
-  @media (max-width: 40rem) { .menu { grid-template-columns: 1fr; } .menu .item:nth-child(6) { grid-column: auto; } }
+  .menu .v05 { grid-column: 1; grid-row: 1; }
+  .menu .v04 { grid-column: 1; grid-row: 2; }
+  .menu .v04m { grid-column: 1; grid-row: 3; }
+  .menu .rft1d { grid-column: 2; grid-row: 1; }
+  .menu .power1d { grid-column: 3; grid-row: 1; }
+  .menu .registration1d { grid-column: 2; grid-row: 2; }
+  .menu .v05 .button { background: #1f4e79; }
+  .menu .v04 .button, .menu .v04m .button { background: #000000; }
+  .menu .rft1d .button, .menu .registration1d .button { background: #922913; }
+  .menu .power1d .button { background: #E9A14D; }
+  @media (max-width: 40rem) { .menu { grid-template-columns: 1fr; } .menu .item { grid-column: auto; grid-row: auto; } }
   .menu .button:hover, .menu .button:focus { filter: brightness(1.15); }
   .menu .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .menu .meta img { display: block; height: 20px; }
@@ -76,41 +79,45 @@
 <br>
 
 <nav class="menu">
-<div class="item">
-<a class="button" href="spm1d-v0.4/"><span class="name">spm1d v0.4</span><span class="desc">One-dimensional Statistical Parametric Mapping (Python)</span></a>
+<div class="item v05">
+<a class="button" href="spm1d-v0.5/"><span class="name">spm1d v0.5</span><span class="desc">One-dimensional Statistical Parametric Mapping</span></a>
 <span class="meta">
-<a class="stars" href="https://github.com/spm1d-org/spm1d-v0.4"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star spm1d-v0.4 on GitHub"></a>
+<a class="stars" href="https://github.com/spm1d-org/spm1d-v0.5"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star spm1d-v0.5 on GitHub"></a>
 <a href="https://pypistats.org/packages/spm1d"><img src="https://img.shields.io/pypi/dm/spm1d?label=downloads" alt="spm1d downloads per month"></a>
 </span>
 </div>
-<div class="item">
+<div class="item v04">
+<a class="button" href="spm1d-v0.4/"><span class="name">spm1d v0.4</span><span class="desc">(Python) Bug support only</span></a>
+<span class="meta">
+<a class="stars" href="https://github.com/spm1d-org/spm1d-v0.4"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star spm1d-v0.4 on GitHub"></a>
+</span>
+</div>
+<div class="item v04m">
+<a class="button" href="spm1d-v0.4/install/InstallationMatlab.html"><span class="name">spm1d v0.4</span><span class="desc">(MATLAB) Bug support only</span></a>
+<span class="meta">
+<a class="stars" href="https://github.com/spm1d-org/spm1d-matlab-v0.4"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star spm1d-matlab-v0.4 on GitHub"></a>
+</span>
+</div>
+<div class="item rft1d">
 <a class="button" href="rft1d/"><span class="name">rft1d</span><span class="desc">Random Field Theory expectations for upcrossings in 1D continua</span></a>
 <span class="meta">
 <a class="stars" href="https://github.com/spm1d-org/rft1d"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star rft1d on GitHub"></a>
 <a href="https://pypistats.org/packages/rft1d"><img src="https://img.shields.io/pypi/dm/rft1d?label=downloads" alt="rft1d downloads per month"></a>
 </span>
 </div>
-<div class="item">
+<div class="item power1d">
 <a class="button" href="power1d/"><span class="name">power1d</span><span class="desc">Statistical power for 1D continua</span></a>
 <span class="meta">
 <a class="stars" href="https://github.com/spm1d-org/power1d"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star power1d on GitHub"></a>
 <a href="https://pypistats.org/packages/power1d"><img src="https://img.shields.io/pypi/dm/power1d?label=downloads" alt="power1d downloads per month"></a>
 </span>
 </div>
-<div class="item">
-<a class="button" href="spm1d-v0.4/install/InstallationMatlab.html"><span class="name">spm1d v0.4</span><span class="desc">(MATLAB)</span></a>
-<span class="meta">
-<a class="stars" href="https://github.com/spm1d-org/spm1d-matlab-v0.4"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star spm1d-matlab-v0.4 on GitHub"></a>
-</span>
-</div>
-<div class="item">
+<div class="item registration1d">
 <a class="button" href="https://github.com/spm1d-org/registration1d"><span class="name">registration1d</span><span class="desc">Linear and nonlinear registration of one-dimensional data</span></a>
 <span class="meta">
 <a class="stars" href="https://github.com/spm1d-org/registration1d"><img src="https://img.shields.io/badge/Star-white?style=social&amp;logo=github" alt="Star registration1d on GitHub"></a>
+<a href="https://pypistats.org/packages/registration1d"><img src="https://img.shields.io/pypi/dm/registration1d?label=downloads" alt="registration1d downloads per month"></a>
 </span>
-</div>
-<div class="item">
-<a class="button" href="spm1d-v0.5/"><span class="name">spm1d v0.5</span></a>
 </div>
 
 </nav>
