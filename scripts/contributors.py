@@ -23,6 +23,7 @@ from pathlib import Path
 
 API   = os.environ.get('GITHUB_API_URL', 'https://api.github.com')
 REPOS = [
+    'spm1d-org/spm1d-v0.5',
     'spm1d-org/spm1d-v0.4',
     'spm1d-org/spm1d-matlab-v0.4',
     'spm1d-org/rft1d',

@@ -5,6 +5,11 @@
     "artifact": "docs-html",
     "redirect_from_root": true
   },
+  "spm1d-v0.5": {
+    "repo": "spm1d-org/spm1d-v0.5",
+    "workflows": ["docs"],
+    "artifact": "docs-html"
+  },
   "rft1d": {
     "repo": "spm1d-org/rft1d",
     "workflows": ["publish", "docs"],
