@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sphericity test &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/new_features/sphericity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Directional hypotheses" href="directional.html" />
+    <link rel="prev" title="Normality tests" href="normality.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Gallery</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">New in 0.5</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="normality.html">Normality tests</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Sphericity test</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="sphx-glr-example-title" id="sphericity-test">
+<span id="sphx-glr-gallery-new-features-sphericity-py"></span><h1>Sphericity test<a class="headerlink" href="#sphericity-test" title="Link to this heading">#</a></h1>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-new-features-sphericity-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/3b1922cfb294be1703d0e707ea376f56/sphericity.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span>&#160; <span class="pre">sphericity.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/1166ee0a13a11c2e6e7d274dfb0c8fe3/sphericity.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span>&#160; <span class="pre">sphericity.py</span></code></a></p>
+</div>
+</div>
+<p><strong>spm1d</strong> version 0.5 introduces a <code class="docutils literal notranslate"><span class="pre">test_sphericity</span></code> method that conducts
+Mauchly’s sphericity test for repeated-measures designs.</p>
+<p>The example below uses a 0D dataset.</p>
+<p>Refer to <a class="reference internal" href="../../theory/nonsphericity.html"><span class="doc">Non-sphericity</span></a> for more details.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">spm1d</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">jikudata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jd</span><span class="w">
+</span><span class="w">
+</span><span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">DatariumSelfesteem</span><span class="p">(</span><span class="p">)</span>   <span class="c1"># 0D dataset:  ten subjects, three conditions</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">A</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SUBJ</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">dataset</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">T</span></a>               <span class="c1"># condition and subject labels</span><span class="w">
+</span><a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/classes.html#spm1d._results.diagnostics.SphericityResults0D" title="spm1d._results.SphericityResults0D"><span class="n">x2i</span></a>     <span class="o">=</span> <a class="sphx-glr-backref-module-spm1d-stats sphx-glr-backref-type-py-function reference internal" href="../../api/univariate.html#spm1d.stats.anova1rm" title="spm1d.stats.anova1rm"><span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">anova1rm</span></a><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">dataset</span><span class="o">.</span><span class="n">y</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">A</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SUBJ</span></a> <span class="p">)</span><span class="o">.</span><span class="n">test_sphericity</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span> <a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/classes.html#spm1d._results.diagnostics.SphericityResults0D" title="spm1d._results.SphericityResults0D"><span class="n">x2i</span></a> <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SphericityResults0D
+    STAT : X2
+    z    : 4.77029
+    df   : (1, 2)
+    p    : 0.09208
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+<p>“Sphericity” means that the differences between conditions are equally
+variable for all pairs of conditions. The figure below depicts simulated
+non-spherical data from six subjects. The condition 1-2 differences are
+nearly equal for all subjects but the condition 2-3 differences vary
+widely.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator" title="numpy.random.Generator"><span class="n">rng</span></a>  <span class="o">=</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng" title="numpy.random.default_rng"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span></a><span class="p">(</span> <span class="mi">0</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y1</span></a>   <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace" title="numpy.linspace"><span class="n">np</span><span class="o">.</span><span class="n">linspace</span></a><span class="p">(</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">6</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y2</span></a>   <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y1</span></a> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy-random sphx-glr-backref-type-py-method reference external" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.normal.html#numpy.random.Generator.normal" title="numpy.random.Generator.normal"><span class="n">rng</span><span class="o">.</span><span class="n">normal</span></a><span class="p">(</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">6</span> <span class="p">)</span>                    <span class="c1"># nearly equal 1-2 differences</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y3</span></a>   <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y2</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span> <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.6</span><span class="p">]</span> <span class="p">)</span>    <span class="c1"># widely varying 2-3 differences</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.vstack.html#numpy.vstack" title="numpy.vstack"><span class="n">np</span><span class="o">.</span><span class="n">vstack</span></a><span class="p">(</span> <span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y1</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y2</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">y3</span></a><span class="p">]</span> <span class="p">)</span>                              <span class="c1"># (3,6) conditions by subjects</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.rc.html#matplotlib.pyplot.rc" title="matplotlib.pyplot.rc"><span class="n">plt</span><span class="o">.</span><span class="n">rc</span></a><span class="p">(</span> <span class="s1">'</span><span class="s1">font</span><span class="s1">'</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s1">'</span><span class="s1">sans-serif</span><span class="s1">'</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.rc.html#matplotlib.pyplot.rc" title="matplotlib.pyplot.rc"><span class="n">plt</span><span class="o">.</span><span class="n">rc</span></a><span class="p">(</span> <span class="s1">'</span><span class="s1">font</span><span class="s1">'</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="p">{</span><span class="s1">'</span><span class="s1">sans-serif</span><span class="s1">'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'</span><span class="s1">Helvetica Neue</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Helvetica</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Arial</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">Liberation Sans</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">DejaVu Sans</span><span class="s1">'</span><span class="p">]</span><span class="p">}</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="matplotlib.figure.Figure"><span class="n">fig</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html#matplotlib.pyplot.figure" title="matplotlib.pyplot.figure"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span></a><span class="p">(</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a>  <span class="o">=</span> <a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.add_axes.html#matplotlib.figure.Figure.add_axes" title="matplotlib.figure.Figure.add_axes"><span class="n">fig</span><span class="o">.</span><span class="n">add_axes</span></a><span class="p">(</span> <span class="p">[</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.94</span><span class="p">,</span> <span class="mf">0.88</span><span class="p">]</span> <span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ys</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span><span class="o">.</span><span class="n">T</span></a><span class="p">,</span> <span class="p">(</span><span class="s1">'</span><span class="s1">#08343f</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#0b5262</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#0e6e84</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#1e8fa9</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#2eb0ce</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">#6fd3e8</span><span class="s1">'</span><span class="p">)</span> <span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html#matplotlib.axes.Axes.plot" title="matplotlib.axes.Axes.plot"><span class="n">ax</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ys</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">o-</span><span class="s1">'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">color</span></a> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_xticks.html#matplotlib.axes.Axes.set_xticks" title="matplotlib.axes.Axes.set_xticks"><span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span></a><span class="p">(</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_xticklabels.html#matplotlib.axes.Axes.set_xticklabels" title="matplotlib.axes.Axes.set_xticklabels"><span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span></a><span class="p">(</span> <span class="p">[</span> <span class="sa">f</span><span class="s1">'</span><span class="s1">condition </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="p">]</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_yticks.html#matplotlib.axes.Axes.set_yticks" title="matplotlib.axes.Axes.set_yticks"><span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span></a><span class="p">(</span> <span class="p">[</span><span class="p">]</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_xlim.html#matplotlib.axes.Axes.set_xlim" title="matplotlib.axes.Axes.set_xlim"><span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span></a><span class="p">(</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">3.3</span> <span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_ylim.html#matplotlib.axes.Axes.set_ylim" title="matplotlib.axes.Axes.set_ylim"><span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span></a><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span></a><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.05</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ptp.html#numpy.ptp" title="numpy.ptp"><span class="n">np</span><span class="o">.</span><span class="n">ptp</span></a><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span></a> <span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span></a><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span> <span class="o">*</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ptp.html#numpy.ptp" title="numpy.ptp"><span class="n">np</span><span class="o">.</span><span class="n">ptp</span></a><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">ysim</span></a> <span class="p">)</span> <span class="p">)</span><span class="w">
+</span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">side</span></a> <span class="ow">in</span> <span class="p">(</span><span class="s1">'</span><span class="s1">left</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">right</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">top</span><span class="s1">'</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-matplotlib-spines sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/spines_api.html#matplotlib.spines.Spines" title="matplotlib.spines.Spines"><span class="n">ax</span><span class="o">.</span><span class="n">spines</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">side</span></a><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span> <span class="kc">False</span> <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="only-light docutils container">
+<img src="../../_images/sphx_glr_sphericity_001.png" srcset="../../_images/sphx_glr_sphericity_001.png, ../../_images/sphx_glr_sphericity_001_2_00x.png 2.00x" alt="sphericity" class = "sphx-glr-single-img"/></div>
+<div class="only-dark docutils container">
+<img src="../../_images/sphx_glr_sphericity_001_dark.png" srcset="../../_images/sphx_glr_sphericity_001_dark.png, ../../_images/sphx_glr_sphericity_001_dark_2_00x.png 2.00x" alt="sphericity" class = "sphx-glr-single-img"/></div>
+<div class="line-block">
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+<p><strong>spm1d</strong> corrects for non-sphericity through the default covariance
+model (<code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code>). To force an assumption of
+sphericity use <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">cov_model</span></a> <span class="ow">in</span> <span class="p">(</span><span class="s1">'</span><span class="s1">iid</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">unstructured</span><span class="s1">'</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/classes.html#spm1d._results.spmi.SPMi0D" title="spm1d._results.SPMi0D"><span class="n">Fi</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-spm1d-stats sphx-glr-backref-type-py-function reference internal" href="../../api/univariate.html#spm1d.stats.anova1rm" title="spm1d.stats.anova1rm"><span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">anova1rm</span></a><span class="p">(</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">dataset</span><span class="o">.</span><span class="n">y</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">A</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">SUBJ</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">cov_model</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">cov_model</span></a> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">cov_model</span></a><span class="si">:</span><span class="s1">13s</span><span class="si">}</span><span class="s1"> df = (</span><span class="si">{</span><a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-property reference internal" href="../../api/classes.html#spm1d._results.spmi.SPMi0D.df" title="spm1d._results.SPMi0D.df"><span class="n">Fi</span><span class="o">.</span><span class="n">df</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-property reference internal" href="../../api/classes.html#spm1d._results.spmi.SPMi0D.df" title="spm1d._results.SPMi0D.df"><span class="n">Fi</span><span class="o">.</span><span class="n">df</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">),  p = </span><span class="si">{</span><a class="sphx-glr-backref-module-spm1d-_results sphx-glr-backref-type-py-property reference internal" href="../../api/classes.html#spm1d._results.spmi.SPMi0D.p" title="spm1d._results.SPMi0D.p"><span class="n">Fi</span><span class="o">.</span><span class="n">p</span></a><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span> <span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>iid           df = (2.00, 18.00),  p = 0.000
+unstructured  df = (1.42, 12.74),  p = 0.000
+</pre></div>
+</div>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="normality.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Normality tests</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="directional.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Directional hypotheses</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

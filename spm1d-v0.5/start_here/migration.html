@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Migrating from 0.4 to 0.5 &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'start_here/migration';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Gallery" href="../gallery/index.html" />
+    <link rel="prev" title="New users: JupyterLab" href="jupyterlab.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Start here</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Migrating from 0.4 to 0.5</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-version">Python version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datasets">Datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-to-spm1d-stats-procedures">Arguments to <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedures</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variance-model">Variance model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#directional-inference">Directional inference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonparametric-inference">Nonparametric inference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#region-of-interest-analysis">Region of interest analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normality-tests">Normality tests</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-argument-values">Default argument values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-changes">Other changes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="migrating-from-0-4-to-0-5">
+<span id="migrating-from-04-to-05"></span><h1>Migrating from 0.4 to 0.5<a class="headerlink" href="#migrating-from-0-4-to-0-5" title="Link to this heading">#</a></h1>
+<p><strong>spm1d</strong> 0.5 is a complete, ground-up reimplementation of <strong>spm1d</strong> 0.4. Nevertheless most user-facing function names and processing commands remain identical. Only relatively minor changes exist in the API. Since these API changes can yield different results from 0.4, all users are encouraged to read this page to familiarize themselves with the most important changes in 0.5.</p>
+<p>If you have upgraded to <strong>spm1d</strong> 0.5 and wish to downgrade back to 0.4 you can do so with:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"spm1d&lt;0.5"</span>
+</pre></div>
+</div>
+<section id="python-version">
+<h2>Python version<a class="headerlink" href="#python-version" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>spm1d</strong> 0.5 requires Python 3.10 or later</p></li>
+<li><p><strong>spm1d</strong> 0.4 requires Python 3.7 or later</p></li>
+</ul>
+</section>
+<section id="datasets">
+<h2>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">#</a></h2>
+<p><strong>spm1d</strong> 0.4 contained several datasets that were accessible via <code class="docutils literal notranslate"><span class="pre">spm1d.data</span></code>. For various reasons the datasets have been migrated to a separate package called <a class="reference external" href="https://github.com/jiku-pro/jiku-data">jiku-data</a>. Several new datasets also exist there. To install jiku-data use:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"spm1d[data]"</span>
+</pre></div>
+</div>
+<p>The datasets can then be accessed using:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jikudata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jd</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">SpeedGRF</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="arguments-to-spm1d-stats-procedures">
+<span id="arguments-to-spm1dstats-procedures"></span><h2>Arguments to <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedures<a class="headerlink" href="#arguments-to-spm1d-stats-procedures" title="Link to this heading">#</a></h2>
+<p>Every <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedure returns a test statistic object. Probabilistic inferences regarding that test statistic are conducted in a separate <code class="docutils literal notranslate"><span class="pre">inference</span></code> step:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">yA</span><span class="p">,</span> <span class="n">yB</span> <span class="p">)</span>  <span class="c1"># test statistic calculation</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>           <span class="c1"># inference (probability calculations)</span>
+</pre></div>
+</div>
+<p>As in version 0.4, these can be chained in a single-line:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ti</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">yA</span><span class="p">,</span> <span class="n">yB</span> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>
+</pre></div>
+</div>
+<p>The only differences in this processing chain are the arguments.  The table below provides a brief summary of the changes. Click on a feature to see more details.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="arg-change-summary-table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>0.4</p></th>
+<th class="head"><p>0.5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#variance-model">Variance model</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">equal_var=False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#directional-inference">Directional inference</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">two_tailed=True</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dirn=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#nonparametric-inference">Nonparametric inference</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nonparam.ttest2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inference(</span> <span class="pre">0.05,</span> <span class="pre">method='perm')</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#region-of-interest-analysis">Region of interest</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ttest2(</span> <span class="pre">y1,</span> <span class="pre">y0,</span> <span class="pre">roi=a</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inference(</span> <span class="pre">0.05,</span> <span class="pre">roi=a</span> <span class="pre">)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#normality-tests">Normality tests</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">normality.ttest2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ttest2(</span> <span class="pre">yA,</span> <span class="pre">yB</span> <span class="pre">).test_normality()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="variance-model">
+<h3>Variance model<a class="headerlink" href="#variance-model" title="Link to this heading">#</a></h3>
+<p>In version 0.4 <code class="docutils literal notranslate"><span class="pre">equal_var</span></code> ℹ️ was used to specify whether an assumption of equal variance should be adopted. In version 0.5 this has been changed to <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code> to apply more generally to all ANOVA / ANCOVA / MANOVA / MANCOVA models.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">False</span> <span class="p">)</span>  <span class="c1"># v0.4</span>
+<span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">cov_model</span><span class="o">=</span><span class="s1">'unstructured'</span> <span class="p">)</span>  <span class="c1"># v0.5</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">ℹ️ equal_var</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p>Version 0.5 still accepts <code class="docutils literal notranslate"><span class="pre">equal_var</span></code> but issues a deprecation warning.</p></li>
+<li><p>The version 0.5 results for <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code> may differ slightly from the version 0.4 results for  <code class="docutils literal notranslate"><span class="pre">equal_var=False</span></code> due to a different, more robust correction for heteroscedasticity</p></li>
+</ul>
+</div>
+</details><p><a class="reference internal" href="#arg-change-summary-table">Back to summary table</a></p>
+</section>
+<section id="directional-inference">
+<h3>Directional inference<a class="headerlink" href="#directional-inference" title="Link to this heading">#</a></h3>
+<p>In version <code class="docutils literal notranslate"><span class="pre">0.4</span></code> the only option for directional inference was <code class="docutils literal notranslate"><span class="pre">two_tailed</span></code>. In 0.5 this functionality has been expanded with a new <code class="docutils literal notranslate"><span class="pre">dirn</span></code> keyword argument:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="p">)</span>
+
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">two_tailed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># v0.4, two-tailed</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">two_tailed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># v0.4, one-tailed: y1 &gt; y0</span>
+
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">dirn</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># v0.5, two-tailed</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">dirn</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># v0.5, one-tailed: y1 &gt; y0</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">dirn</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># v0.5, one-tailed: y0 &gt; y1</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="#arg-change-summary-table">Back to summary table</a></p>
+</section>
+<section id="nonparametric-inference">
+<h3>Nonparametric inference<a class="headerlink" href="#nonparametric-inference" title="Link to this heading">#</a></h3>
+<p>In version 0.4 nonparametric procedures were accessed through <code class="docutils literal notranslate"><span class="pre">spm1d.stats.nonparam</span></code>. In 0.5 nonparametric inference and all other inference  methods are specified using the <code class="docutils literal notranslate"><span class="pre">method</span></code> keyword argument:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">nonparam</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span>   <span class="c1"># v0.4 test stat calculation</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1000</span> <span class="p">)</span> <span class="c1"># v0.4 nonparam inference</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">cov_model</span><span class="o">=</span><span class="s1">'iid'</span><span class="p">)</span>   <span class="c1"># v0.5 test stat calculation (all inference procedures)</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'perm'</span><span class="p">,</span> <span class="n">nperm</span><span class="o">=</span><span class="mi">1000</span> <span class="p">)</span> <span class="c1"># v0.5 nonparam inference</span>
+</pre></div>
+</div>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> ℹ️  reproduces the v0.4 permutation procedures. Those procedures assumed equal variances.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">ℹ️ cov_model</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ttest2</span></code> and <code class="docutils literal notranslate"><span class="pre">anova1</span></code> also accept <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anova1rm</span></code>, <code class="docutils literal notranslate"><span class="pre">anova2</span></code> and <code class="docutils literal notranslate"><span class="pre">anova3</span></code> require <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> for permutation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ancova</span></code> has no permutation inference.</p></li>
+</ul>
+</div>
+</details><p><a class="reference internal" href="#arg-change-summary-table">Back to summary table</a></p>
+</section>
+<section id="region-of-interest-analysis">
+<h3>Region of interest analysis<a class="headerlink" href="#region-of-interest-analysis" title="Link to this heading">#</a></h3>
+<p>In version 0.4 ROI analysis was conducted by submitting an ROI array to the test statistic calculation. In 0.5 the ROI is handled instead at the inference stage.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span><span class="o">*</span><span class="mi">101</span> <span class="p">)</span>  <span class="c1"># empty ROI array spanning whole domain</span>
+<span class="n">a</span><span class="p">[</span><span class="mi">80</span><span class="p">:]</span> <span class="o">=</span> <span class="kc">True</span>                  <span class="c1"># ROI specified as positions 80 to 100</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">a</span><span class="p">)</span>    <span class="c1"># v0.4</span>
+
+<span class="n">ti</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">a</span><span class="p">)</span>    <span class="c1"># v0.5</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="#arg-change-summary-table">Back to summary table</a></p>
+</section>
+<section id="normality-tests">
+<h3>Normality tests<a class="headerlink" href="#normality-tests" title="Link to this heading">#</a></h3>
+<p>In version 0.4 normality tests were accessed through <code class="docutils literal notranslate"><span class="pre">spm1d.stats.normality</span></code>. In 0.5 they are accessed as a method of the test statistic object.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spm</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">normality</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="p">)</span>  <span class="c1"># v0.4</span>
+
+<span class="n">spm</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="p">)</span><span class="o">.</span><span class="n">test_normality</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>  <span class="c1"># v0.5</span>
+</pre></div>
+</div>
+<p>The Shapiro–Wilk diagnostic is not an inference procedure and is no longer an <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> function. The 0.4 functions in <code class="docutils literal notranslate"><span class="pre">spm1d.stats.normality.sw</span></code> still work but issue a warning. The recommended normality test is the <code class="docutils literal notranslate"><span class="pre">test_normality()</span></code> method.</p>
+<p><a class="reference internal" href="#arg-change-summary-table">Back to summary table</a></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="default-argument-values">
+<h2>Default argument values<a class="headerlink" href="#default-argument-values" title="Link to this heading">#</a></h2>
+<ul>
+<li><p><strong>ANOVA corrects for unequal variances and non-sphericity by default</strong>
+via <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code> ℹ️</p>
+<ul class="simple">
+<li><p>Version 0.4 assumed equal variances and sphericity.
+Since corrections for unequal variances and non-sphericity affect the degrees
+of freedom <code class="docutils literal notranslate"><span class="pre">df</span></code>, the default ANOVA results generally have different <code class="docutils literal notranslate"><span class="pre">df</span></code>
+values and critical thresholds than in 0.4 unless <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> is
+used to reproduce the 0.4 assumptions.
+See <a class="reference internal" href="../theory/nonsphericity.html"><span class="doc">Non-sphericity</span></a>.</p></li>
+</ul>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">ℹ️ Unequal variances and non-sphericity corrections</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">These corrections do not apply to the multi-factor repeated-measures designs (<code class="docutils literal notranslate"><span class="pre">anova2rm</span></code>, <code class="docutils literal notranslate"><span class="pre">anova2onerm</span></code>, <code class="docutils literal notranslate"><span class="pre">anova3rm</span></code>, <code class="docutils literal notranslate"><span class="pre">anova3onerm</span></code> and <code class="docutils literal notranslate"><span class="pre">anova3tworm</span></code>). These designs assume sphericity and equal variances as in 0.4 (see <a class="reference internal" href="../theory/multifactor_rm.html"><span class="doc">Multi-factor repeated-measures designs</span></a>).</p>
+</div>
+</details></li>
+<li><p><strong>Smoothness for multivariate procedures</strong> is estimated with the multivariate
+estimator (Taylor &amp; Worsley 2008). Version 0.4 averaged the component-wise
+estimates.  Consequently thresholds for Hotelling’s T², MANOVA and CCA procedures differ slightly in 0.5 vs. 0.4.</p></li>
+<li><p><strong>Two-tailed permutation thresholds</strong> use the maximum of |z| at 1 − α
+as in 0.4.50 and later.</p></li>
+</ul>
+</section>
+<section id="other-changes">
+<h2>Other changes<a class="headerlink" href="#other-changes" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>The critical threshold has been renamed from <code class="docutils literal notranslate"><span class="pre">zstar</span></code> in 0.4 to <code class="docutils literal notranslate"><span class="pre">zc</span></code> in 0.5</p></li>
+<li><p>The 0.4 inference keyword argument <code class="docutils literal notranslate"><span class="pre">cluster_size</span></code> is not accepted in 0.5 (0.4 accepted this argument but did not implement any inference changes related to cluster size)</p></li>
+<li><p>The 0.4 inference keyword argument <code class="docutils literal notranslate"><span class="pre">interp</span></code> is not accepted in 0.5. Cluster endpoints are always interpolated to the threshold crossings. <code class="docutils literal notranslate"><span class="pre">t.inference(0.05,</span> <span class="pre">interp=False)</span></code> raises an <code class="docutils literal notranslate"><span class="pre">SPM1DKeywordError</span></code></p>
+<div class="spm1d-error highlight-text notranslate"><div class="highlight"><pre><span></span>SPM1DKeywordError: Unknown keyword argument "interp" for inference with method="rft".
+Keyword arguments for method="rft": dirn, circular, withBonf  (plus alpha and roi).
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anova1</span></code> no longer accepts a tuple of group arrays. Call <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova1(y,</span> <span class="pre">A)</span></code> with the stacked data <code class="docutils literal notranslate"><span class="pre">y</span></code> and the group labels <code class="docutils literal notranslate"><span class="pre">A</span></code>. <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova1((Y1,</span> <span class="pre">Y2,</span> <span class="pre">Y3))</span></code> raises an <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code></p>
+<div class="spm1d-error highlight-text notranslate"><div class="highlight"><pre><span></span>SPM1DError: anova1(): missing a required argument: 'A'. Its arguments are: y, A, cov_model, roi, equal_var.
+</pre></div>
+</div>
+</li>
+<li><p>Regression coefficients have moved from <code class="docutils literal notranslate"><span class="pre">t.beta</span></code> in 0.4 to <code class="docutils literal notranslate"><span class="pre">t.fit.b</span></code> in 0.5, where <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">spm1d.stats.regress(y,</span> <span class="pre">x)</span></code>. <code class="docutils literal notranslate"><span class="pre">t.beta</span></code> raises an <code class="docutils literal notranslate"><span class="pre">SPM1DAttributeError</span></code></p>
+<div class="spm1d-error highlight-text notranslate"><div class="highlight"><pre><span></span>SPM1DAttributeError: SPM1D object has no attribute "beta".
+</pre></div>
+</div>
+</li>
+<li><p>The critical height for confidence intervals has been renamed from <code class="docutils literal notranslate"><span class="pre">hstar</span></code> to <code class="docutils literal notranslate"><span class="pre">hc</span></code>. The 0.4 name <code class="docutils literal notranslate"><span class="pre">hstar</span></code> is still accessible but issues a warning</p></li>
+<li><p>Nonparametric confidence intervals via <code class="docutils literal notranslate"><span class="pre">spm1d.stats.nonparam.ci_*</span></code> are no longer available. Parametric CIs remain available via <code class="docutils literal notranslate"><span class="pre">spm1d.stats.ci_*</span></code>. After release of version 0.5 all confidence interval calculations will be moved into a new package that will support nonparametric and other confidence regions.</p></li>
+<li><p>Refer to the <a class="reference internal" href="../gallery/index.html"><span class="doc std std-doc">gallery</span></a> for descriptions of additional new features.</p></li>
+</ul>
+<br>
+<br>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="jupyterlab.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">New users: JupyterLab</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../gallery/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Gallery</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-version">Python version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datasets">Datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-to-spm1d-stats-procedures">Arguments to <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedures</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variance-model">Variance model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#directional-inference">Directional inference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonparametric-inference">Nonparametric inference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#region-of-interest-analysis">Region of interest analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#normality-tests">Normality tests</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-argument-values">Default argument values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-changes">Other changes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

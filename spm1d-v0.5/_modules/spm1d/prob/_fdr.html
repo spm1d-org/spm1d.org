@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spm1d.prob._fdr &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/spm1d/prob/_fdr';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for spm1d.prob._fdr</h1><div class="highlight"><pre>
+<span></span>
+<span class="sd">'''</span>
+<span class="sd">False discovery rate (FDR) probabilities.</span>
+
+<span class="sd">The corrected p values and the Benjamini/Yekutieli constant in "fdr" are</span>
+<span class="sd">modified from statsmodels.stats.multitest.fdrcorrection:</span>
+<span class="sd">https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/multitest.py</span>
+
+<span class="sd">Copyright (C) 2006, Jonathan E. Taylor</span>
+<span class="sd">All rights reserved.</span>
+
+<span class="sd">Copyright (c) 2006-2008 Scipy Developers.</span>
+<span class="sd">All rights reserved.</span>
+
+<span class="sd">Copyright (c) 2009-2018 statsmodels Developers.</span>
+<span class="sd">All rights reserved.</span>
+
+<span class="sd">Redistribution and use in source and binary forms, with or without</span>
+<span class="sd">modification, are permitted provided that the following conditions are met:</span>
+
+<span class="sd">  a. Redistributions of source code must retain the above copyright notice,</span>
+<span class="sd">     this list of conditions and the following disclaimer.</span>
+<span class="sd">  b. Redistributions in binary form must reproduce the above copyright</span>
+<span class="sd">     notice, this list of conditions and the following disclaimer in the</span>
+<span class="sd">     documentation and/or other materials provided with the distribution.</span>
+<span class="sd">  c. Neither the name of statsmodels nor the names of its contributors</span>
+<span class="sd">     may be used to endorse or promote products derived from this software</span>
+<span class="sd">     without specific prior written permission.</span>
+
+<span class="sd">THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"</span>
+<span class="sd">AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE</span>
+<span class="sd">IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE</span>
+<span class="sd">ARE DISCLAIMED. IN NO EVENT SHALL STATSMODELS OR CONTRIBUTORS BE LIABLE FOR</span>
+<span class="sd">ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL</span>
+<span class="sd">DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR</span>
+<span class="sd">SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER</span>
+<span class="sd">CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT</span>
+<span class="sd">LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY</span>
+<span class="sd">OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH</span>
+<span class="sd">DAMAGE.</span>
+<span class="sd">'''</span>
+
+<span class="c1"># Copyright (C) 2026  Todd Pataky</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">geom</span> <span class="kn">import</span><span class="w"> </span><span class="nn">assemble_clusters</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">geom</span><span class="o">.</span><span class="n">_clusters</span> <span class="kn">import</span><span class="w"> </span><span class="nn">ClusterList</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span> <span class="n">_results</span> <span class="kn">import</span><span class="w"> </span><span class="nn">InferenceResults1D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span> <span class="n">_uncorr</span> <span class="kn">import</span><span class="w"> </span><span class="nn">p_uncorrected</span>
+
+
+<div class="viewcode-block" id="fdr">
+<a class="viewcode-back" href="../../../api/prob.html#spm1d.prob.fdr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fdr</span><span class="p">(</span><span class="n">STAT</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">dirn</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">circular</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">approach</span><span class="o">=</span><span class="s1">'bh'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    False discovery rate (FDR) inference on a 1D test statistic field.</span>
+
+<span class="sd">    Corrected point-level p values follow</span>
+<span class="sd">    statsmodels.stats.multitest.fdrcorrection. Modified from fdr1d</span>
+<span class="sd">    (https://github.com/0todd0000/fdr1d).</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *STAT* --- test statistic: ``'T'``, ``'F'``, ``'T2'`` or ``'X2'``</span>
+<span class="sd">    - *z* --- (Q,) test statistic field (optionally masked)</span>
+<span class="sd">    - *df* --- degrees of freedom as a two-element tuple</span>
+<span class="sd">    - *alpha* --- false discovery rate (default 0.05)</span>
+<span class="sd">    - *dirn* --- inference direction: 0 (two-tailed), +1 or -1 (one-tailed)</span>
+<span class="sd">    - *circular* --- True for circular domains</span>
+<span class="sd">    - *approach* --- ``'bh'`` (Benjamini-Hochberg, default) or ``'by'``</span>
+<span class="sd">      (Benjamini-Yekutieli)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **InferenceResults1D** object</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        FDR inference on the t field of a one-sample t test. No node passes the</span>
+<span class="sd">        criterion. The critical height is therefore infinite.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; y = jd.SimulatedPataky2015b().y  # (10,101) array</span>
+<span class="sd">        &gt;&gt;&gt; t = spm1d.stats.ttest( y, 0 )</span>
+<span class="sd">        &gt;&gt;&gt; results = spm1d.prob.fdr( 'T', t.z, t.df, alpha=0.05, dirn=1 )</span>
+<span class="sd">        &gt;&gt;&gt; print( results.zc, results.h0reject, round( results.p_point.min(), 3 ) )</span>
+<span class="sd">        inf False 0.073</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+<span class="sd">    '''</span>
+    
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dirn</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">dirn</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'"dirn" must be -1, 0 or 1, not </span><span class="si">{</span><span class="n">dirn</span><span class="si">!r}</span><span class="s1">.'</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">STAT</span> <span class="o">!=</span> <span class="s1">'T'</span><span class="p">:</span>
+        <span class="n">dirn</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">_stats</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"T"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="s2">"T2"</span><span class="p">,</span> <span class="s2">"X2"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">STAT</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_stats</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'Unknown statistic: </span><span class="si">{</span><span class="n">STAT</span><span class="si">}</span><span class="s1">. Must be one of: </span><span class="si">{</span><span class="n">_stats</span><span class="si">}</span><span class="s1">'</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">approach</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'bh'</span><span class="p">,</span> <span class="s1">'by'</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'Unknown FDR approach </span><span class="si">{</span><span class="n">approach</span><span class="si">!r}</span><span class="s1">; must be "bh" (Benjamini-Hochberg) or "by" (Benjamini-Yekutieli).'</span> <span class="p">)</span>
+    <span class="c1">#  A two-tailed T is ranked by |z| with two-tailed p-values.</span>
+    <span class="n">twotailed</span> <span class="o">=</span> <span class="p">(</span><span class="n">STAT</span><span class="o">==</span><span class="s1">'T'</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">dirn</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">_z</span>        <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="k">if</span> <span class="n">twotailed</span> <span class="k">else</span> <span class="n">z</span>
+    <span class="n">a</span>         <span class="o">=</span> <span class="n">alpha</span>
+
+    <span class="c1"># A masked z is a search region. Its nodes alone set Q, the ranks and the</span>
+    <span class="c1"># threshold. The corrected p-values are scattered back to full field length</span>
+    <span class="c1"># at the end.</span>
+    <span class="n">inroi</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmaskarray</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">is_masked</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">_z</span>        <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span><span class="n">_z</span><span class="p">)</span> <span class="p">)[</span> <span class="n">inroi</span> <span class="p">]</span>
+    <span class="n">Q</span>         <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">inroi</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="p">)</span>
+
+
+    <span class="n">pu</span>        <span class="o">=</span> <span class="n">p_uncorrected</span><span class="p">(</span><span class="n">STAT</span><span class="p">,</span> <span class="n">_z</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span>   <span class="c1"># uncorrected p-values (upper tail)</span>
+    <span class="n">pu</span>        <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">pu</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">dirn</span><span class="o">==-</span><span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="n">pu</span>  <span class="c1"># lower tail</span>
+    <span class="n">pu</span>        <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span> <span class="mi">2</span><span class="o">*</span><span class="n">pu</span><span class="p">,</span> <span class="mi">1</span> <span class="p">)</span> <span class="k">if</span> <span class="n">twotailed</span> <span class="k">else</span> <span class="n">pu</span>
+    <span class="n">ind</span>       <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">pu</span><span class="p">)</span>
+    <span class="n">psorted</span>   <span class="o">=</span> <span class="n">pu</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
+
+    <span class="c1"># empirical CDF</span>
+    <span class="n">ec</span>        <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">approach</span><span class="o">==</span><span class="s1">'bh'</span><span class="p">:</span>  <span class="c1"># Benjamini/Hochberg for independent or positively correlated tests</span>
+        <span class="k">pass</span>
+    <span class="k">elif</span> <span class="n">approach</span><span class="o">==</span><span class="s1">'by'</span><span class="p">:</span>  <span class="c1"># Benjamini/Yekutieli for general or negatively correlated tests (modified from statsmodels.stats.multitest.fdrcorrection)</span>
+        <span class="n">cm</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Q</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="p">)</span>
+        <span class="n">ec</span>    <span class="o">=</span> <span class="n">ec</span> <span class="o">/</span> <span class="n">cm</span>
+
+    <span class="n">psortedth</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ec</span>   <span class="c1"># sorted p value threshold</span>
+    
+    
+    <span class="n">b</span>         <span class="o">=</span> <span class="n">psorted</span> <span class="o">&lt;=</span> <span class="n">psortedth</span>          <span class="c1"># Benjamini-Hochberg, p(k) &lt;= k/Q * alpha</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+        <span class="n">ii</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="c1">#  Just inside the least extreme rejected node, so that the clusters</span>
+        <span class="c1">#  and h0reject agree. zc is a positive magnitude for every dirn, as</span>
+        <span class="c1">#  for the other methods. It is applied at -zc when dirn is -1.</span>
+        <span class="n">zc</span>    <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span> <span class="n">_z</span><span class="p">[</span><span class="n">ind</span><span class="p">][</span><span class="n">ii</span><span class="p">],</span> <span class="mi">0</span> <span class="p">)</span> <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">zc</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>   <span class="c1"># nothing rejected</span>
+
+    <span class="c1"># corrected p-values (modified from statsmodels.stats.multitest.fdrcorrection)</span>
+    <span class="n">pc</span>        <span class="o">=</span> <span class="n">psorted</span> <span class="o">/</span> <span class="n">ec</span>
+    <span class="n">pc</span>        <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span>  <span class="n">pc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">pc</span><span class="p">[</span><span class="n">pc</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">]</span>  <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">pc_</span>       <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">pc</span><span class="p">)</span>
+    <span class="n">pc_</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>  <span class="o">=</span> <span class="n">pc</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">inroi</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>   <span class="c1"># back to full field length, masked outside the region</span>
+        <span class="n">pc_full</span>          <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_all</span><span class="p">(</span> <span class="n">inroi</span><span class="o">.</span><span class="n">size</span> <span class="p">)</span>
+        <span class="n">pc_full</span><span class="p">[</span> <span class="n">inroi</span> <span class="p">]</span> <span class="o">=</span> <span class="n">pc_</span>
+        <span class="n">pc_</span>              <span class="o">=</span> <span class="n">pc_full</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">zc</span><span class="p">):</span>
+        <span class="n">clusters</span> <span class="o">=</span> <span class="n">ClusterList</span><span class="p">([])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">clusters</span>  <span class="o">=</span> <span class="n">assemble_clusters</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">zc</span><span class="p">,</span> <span class="n">dirn</span><span class="o">=</span><span class="n">dirn</span><span class="p">,</span> <span class="n">circular</span><span class="o">=</span><span class="n">circular</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span> <span class="n">clusters</span> <span class="p">):</span>
+            <span class="n">clusters</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">_as_inference_cluster</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    
+    <span class="n">p_set</span>     <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">p_point</span>   <span class="o">=</span> <span class="n">pc_</span>
+    
+    <span class="n">extras</span>    <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">approach</span><span class="o">=</span><span class="n">approach</span><span class="p">)</span>
+    <span class="n">results</span>   <span class="o">=</span> <span class="n">InferenceResults1D</span><span class="p">(</span> <span class="s1">'fdr'</span><span class="p">,</span> <span class="n">STAT</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dirn</span><span class="p">,</span> <span class="n">zc</span><span class="p">,</span> <span class="n">p_set</span><span class="p">,</span> <span class="n">clusters</span><span class="p">,</span> <span class="n">p_point</span><span class="p">,</span> <span class="n">isparametric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extras</span><span class="o">=</span><span class="n">extras</span> <span class="p">)</span>
+
+
+    <span class="k">return</span> <span class="n">results</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

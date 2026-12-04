@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Post hoc tests &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/posthoc';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Normality tests" href="normality.html" />
+    <link rel="prev" title="Reporting p-values for non-significant results" href="nonsignificant_results.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Post hoc tests</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#univariate-designs">Univariate designs</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corrections-for-multiple-comparisons">Corrections for multiple comparisons</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#post-hoc-results-that-disagree-with-the-main-test">Post hoc results that disagree with the main test</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multivariate-designs">Multivariate designs</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="post-hoc-tests">
+<h1>Post hoc tests<a class="headerlink" href="#post-hoc-tests" title="Link to this heading">#</a></h1>
+<p>After rejecting a null hypothesis, the <code class="docutils literal notranslate"><span class="pre">posthoc</span></code> method can be used to test which levels, pairs or components underlie the observed effect:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Fi</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">anova1</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="n">A</span> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">Fi</span><span class="o">.</span><span class="n">posthoc</span><span class="p">(</span> <span class="n">correction</span><span class="o">=</span><span class="s1">'bonf'</span> <span class="p">)</span>
+<span class="n">phi</span><span class="o">.</span><span class="n">print_table</span><span class="p">()</span>
+
+<span class="n">FFi</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">anova2</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">FFi</span><span class="o">.</span><span class="n">posthoc</span><span class="p">(</span> <span class="s1">'B'</span> <span class="p">)</span>  <span class="c1"># pairwise comparisons of B's levels</span>
+</pre></div>
+</div>
+<p><em>Post hoc</em> tests…</p>
+<ul class="simple">
+<li><p>…are available for ANOVA, Hotelling’s T², MANOVA and CCA tests.</p></li>
+<li><p>…are unavailable for <code class="docutils literal notranslate"><span class="pre">glm</span></code> and <code class="docutils literal notranslate"><span class="pre">formula</span></code> results.</p></li>
+<li><p>…are available only for parametric inference (<code class="docutils literal notranslate"><span class="pre">method='rft'</span></code> for 1D data and <code class="docutils literal notranslate"><span class="pre">method='param'</span></code> for 0D).</p></li>
+<li><p>…inherit α and every other inference setting (<code class="docutils literal notranslate"><span class="pre">roi</span></code>, <code class="docutils literal notranslate"><span class="pre">circular</span></code>, etc.).</p></li>
+<li><p>…can be cascaded (i.e., <em>post hoc</em> analyses of <em>post hoc</em> results) only for MANOVA, where the first <em>post hoc</em> level returns pairwise <span class="math notranslate nohighlight">\(T^2\)</span> results.</p></li>
+<li><p>…are disabled for one-way designs (<code class="docutils literal notranslate"><span class="pre">anova1</span></code>, <code class="docutils literal notranslate"><span class="pre">anova1rm</span></code>, <code class="docutils literal notranslate"><span class="pre">manova1</span></code>, <code class="docutils literal notranslate"><span class="pre">ancova</span></code>) when there are just two levels, because the single comparison would repeat the main test.</p></li>
+</ul>
+<section id="univariate-designs">
+<h2>Univariate designs<a class="headerlink" href="#univariate-designs" title="Link to this heading">#</a></h2>
+<p>Each <em>post hoc</em> comparison…</p>
+<ul class="simple">
+<li><p>…is a t contrast between two factor levels, evaluated from the omnibus test’s fit. Error terms, degrees of freedom and smoothness estimates are all inherited from the omnibus test rather than being re-estimated.</p></li>
+<li><p>…is labeled “A0 - A1” and represents the mean of A0 minus the mean of A1 (i.e., the first minus the second as in <code class="docutils literal notranslate"><span class="pre">ttest2(</span> <span class="pre">y0,</span> <span class="pre">y1</span> <span class="pre">)</span></code>). In designs with covariates, the comparison is the covariate-adjusted difference.</p></li>
+<li><p>…has its own error term in mixed and nested designs (i.e., the subject-by-treatment stratum or the nested factor).</p></li>
+</ul>
+<section id="corrections-for-multiple-comparisons">
+<h3>Corrections for multiple comparisons<a class="headerlink" href="#corrections-for-multiple-comparisons" title="Link to this heading">#</a></h3>
+<p>The correction is specified using the <code class="docutils literal notranslate"><span class="pre">correction</span></code> keyword argument:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">correction='bonf'</span></code> (default) tests all comparisons at α / n, where n is the number of comparisons.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">correction='scheffe'</span></code> thresholds each comparison’s t-field at <span class="math notranslate nohighlight">\(\sqrt{(k-1)\,u}\)</span>, where <span class="math notranslate nohighlight">\(u\)</span> is the omnibus critical F value and <span class="math notranslate nohighlight">\(k\)</span> is the number of levels. Because <span class="math notranslate nohighlight">\(t^2 \le (k-1) F\)</span> at every domain point, a comparison can reject the null hypothesis only where the omnibus test also rejects it. This correction is conservative and requires <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code>.</p></li>
+</ul>
+<p>Tukey HSD, Dunnett and Games–Howell procedures are unavailable because they are based on the studentized range distribution which has no random field counterpart.</p>
+</section>
+<section id="post-hoc-results-that-disagree-with-the-main-test">
+<h3>Post hoc results that disagree with the main test<a class="headerlink" href="#post-hoc-results-that-disagree-with-the-main-test" title="Link to this heading">#</a></h3>
+<p>A post hoc comparison can be significant where the main test is not. For example, in the figure below you will see a significant <em>post hoc</em> “A0 - A1” effect at around time=80%, which does not reach significance in the main test.</p>
+<a class="only-light reference internal image-reference" href="../_images/posthoc_colorsplit_light.png"><img alt="Group means with the main test clusters as bands and the post hoc clusters as color-split bars" class="align-center only-light" src="../_images/posthoc_colorsplit_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/posthoc_colorsplit_dark.png"><img alt="Group means with the main test clusters as bands and the post hoc clusters as color-split bars" class="align-center only-dark" src="../_images/posthoc_colorsplit_dark.png" style="width: 780px;" />
+</a>
+<p>Differences between <em>post hoc</em> and main test results can emerge because…</p>
+<ul class="simple">
+<li><p>…the main test considers whether <strong>any</strong> of the three means differ, and generally more inter-level comparisons require a measured consideration of all combined effects.</p></li>
+<li><p>…a <em>post hoc</em> test considers only whether <strong>two levels’ means</strong> differ.</p></li>
+</ul>
+<p>The same can happen in 0D analysis. Consider the example below, which uses true means of 0, 0.5 and 1.0 for one-way ANOVA. The main result is not significant but one of the Bonferroni-corrected comparisons is.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">rng</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span> <span class="mi">612</span> <span class="p">)</span>
+<span class="n">yy</span>   <span class="o">=</span> <span class="p">[</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span> <span class="n">mu</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span> <span class="p">)</span>  <span class="k">for</span> <span class="n">mu</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="p">]</span>
+<span class="n">F</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">f_oneway</span><span class="p">(</span> <span class="o">*</span><span class="n">yy</span> <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'ANOVA:    F = </span><span class="si">{</span><span class="n">F</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">,  p = </span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span> <span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]:</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span> <span class="n">yy</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">yy</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'A</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> - A</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s1">:  t = </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s1">6.3f</span><span class="si">}</span><span class="s1">,  Bonferroni p = </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span> <span class="p">)</span>
+</pre></div>
+</div>
+<div class="spm1d-output highlight-text notranslate"><div class="highlight"><pre><span></span>ANOVA:    F = 2.307,  p = 0.119
+A0 - A1:  t = -0.970,  Bonferroni p = 1.0000
+A0 - A2:  t = -2.743,  Bonferroni p = 0.0401
+A1 - A2:  t = -0.996,  Bonferroni p = 0.9972
+</pre></div>
+</div>
+</section>
+</section>
+<section id="multivariate-designs">
+<h2>Multivariate designs<a class="headerlink" href="#multivariate-designs" title="Link to this heading">#</a></h2>
+<p>For Hotelling’s <span class="math notranslate nohighlight">\(T^2\)</span> tests, MANOVA and CCA, <em>post hoc</em> thresholds are derived from the omnibus critical value with no correction argument. A <em>post hoc</em> test can reject the null hypothesis only where the omnibus test rejects it; the family-wise error rate across all <em>post hoc</em> tests is thus bounded by the omnibus α through the union-intersection principle. Since the test statistic (<span class="math notranslate nohighlight">\(T^2\)</span>, for example), is calculated in the optimal <span class="math notranslate nohighlight">\(I\)</span>-dimensional direction that maximizes the <span class="math notranslate nohighlight">\(T^2\)</span> value, <span class="math notranslate nohighlight">\(T^2\)</span> values in all other directions — including the original vector’s component directions — embody smaller effects. This test is therefore conservative for tests of individual vector components.</p>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h3>
+<p>A two-sample Hotelling’s <span class="math notranslate nohighlight">\(T^2\)</span> test of five components measured on two groups of 100 (<code class="docutils literal notranslate"><span class="pre">jd.MASS_Crabs</span></code>) is significant (<span class="math notranslate nohighlight">\(T^2\)</span> = 1363.7, p &lt; 0.001). Its component tests are two-sample t tests of <code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">-</span> <span class="pre">y0</span></code>, each compared with the square root of the <span class="math notranslate nohighlight">\(T^2\)</span> critical value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span> <span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">spm1d</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">SPM1DDimensionWarning</span> <span class="p">)</span>
+
+<span class="n">ds</span>  <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">MASS_Crabs</span><span class="p">()</span>
+<span class="n">y0</span>  <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">y</span><span class="p">[</span> <span class="n">ds</span><span class="o">.</span><span class="n">x</span><span class="o">==</span><span class="mi">0</span> <span class="p">]</span>
+<span class="n">y1</span>  <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">y</span><span class="p">[</span> <span class="n">ds</span><span class="o">.</span><span class="n">x</span><span class="o">==</span><span class="mi">1</span> <span class="p">]</span>
+<span class="n">T2i</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">hotellings2</span><span class="p">(</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">T2i</span><span class="o">.</span><span class="n">posthoc</span><span class="p">()</span>
+<span class="n">phi</span><span class="o">.</span><span class="n">print_table</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="spm1d-output highlight-text notranslate"><div class="highlight"><pre><span></span>component            t         p    pc-adj  h0reject
+component 1      6.855    &lt;0.001  0.000825  True
+component 2      4.683    &lt;0.001  0.000825  True
+component 3      4.237    &lt;0.001  0.000825  True
+component 4      3.116    0.0021  0.000825  False
+component 5      6.582    &lt;0.001  0.000825  True
+</pre></div>
+</div>
+<p>Component 4 does not exceed the post hoc threshold although it would be significant as a separate t test.</p>
+<br>
+<br>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="nonsignificant_results.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reporting p-values for non-significant results</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="normality.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Normality tests</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#univariate-designs">Univariate designs</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corrections-for-multiple-comparisons">Corrections for multiple comparisons</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#post-hoc-results-that-disagree-with-the-main-test">Post hoc results that disagree with the main test</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multivariate-designs">Multivariate designs</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

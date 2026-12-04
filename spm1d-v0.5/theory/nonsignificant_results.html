@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Reporting p-values for non-significant results &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/nonsignificant_results';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Post hoc tests" href="posthoc.html" />
+    <link rel="prev" title="Regions of interest" href="roi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roi.html">Regions of interest</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Reporting p-values for non-significant results</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-of-rft-p-zmax-values">1. Accuracy of RFT p_zmax values</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#survival-functions-for-gaussian-fields">Survival functions for Gaussian fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-sample-t-fields">One-sample t-fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-departure-occurs">Why the departure occurs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-rft-p-zmax-values">2. Reporting RFT p_zmax values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d-warnings-related-to-p-zmax">3. spm1d warnings related to p_zmax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p-zmax-accuracy-for-other-methods">4. p_zmax accuracy for other methods</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="reporting-p-values-for-non-significant-results">
+<h1>Reporting p-values for non-significant results<a class="headerlink" href="#reporting-p-values-for-non-significant-results" title="Link to this heading">#</a></h1>
+<p><strong>spm1d</strong> results for 1D data contain a <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> value that may be used to report both significant and non-significant results. For example: “the test failed to reach significance (p = 0.321)”. Here 0.321 is the <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> value that the relevant analysis produced. Although reporting  <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> in this manner is acceptable, it is important to note that these <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> values have accuracy limitations when calculated using the default <code class="docutils literal notranslate"><span class="pre">method='rft'</span></code>.</p>
+<p>Random field theory (RFT)-based  <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> values are accurate only for small p-values (p&lt;0.2) and are only qualitatively accurate for large p-values (p&gt; 0.5). This document uses simulation to demonstrate the accuracies and inaccuracies of RFT-based <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code>  values, provides interpretation and reporting recommendations, and describes the <strong>spm1d</strong> warnings related to <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code>. Finally, <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> for the other methods (<code class="docutils literal notranslate"><span class="pre">method='perm'</span></code>, <code class="docutils literal notranslate"><span class="pre">method='fdr'</span></code>, <code class="docutils literal notranslate"><span class="pre">method='bonf'</span></code> and <code class="docutils literal notranslate"><span class="pre">method='uncorr'</span></code>) is considered together with relevant reporting recommendations.</p>
+<p>For simplicity, one-tailed inference in the positive direction is assumed. Within relevant procedures (t tests and regression), <strong>spm1d</strong> automatically corrects for two-tailed and one-tailed inference in the negative direction. Thus the recommendations below can be directly applied to all <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> results regardless of tailedness.</p>
+<section id="accuracy-of-rft-p-zmax-values">
+<span id="1-accuracy-of-rft-p_zmax-values"></span><h2>1. Accuracy of RFT p_zmax values<a class="headerlink" href="#accuracy-of-rft-p-zmax-values" title="Link to this heading">#</a></h2>
+<p>When RFT-based inference is used via <code class="docutils literal notranslate"><span class="pre">inference(0.05,</span> <span class="pre">method='rft')</span></code> (the default for 1D inference), the resulting <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> value corresponds to the probability that smooth random Gaussian fields with no true effect would produce a test statistic continuum whose maximum value exceeds the observed <code class="docutils literal notranslate"><span class="pre">zmax</span></code> value. This probability value is calculated from the analytical RFT survival function: <span class="math notranslate nohighlight">\(P(z_\mathrm{max} &gt; u)\)</span>, where <span class="math notranslate nohighlight">\(u\)</span> is an arbitrary height that is set to <code class="docutils literal notranslate"><span class="pre">zmax</span></code> to calculate <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code>. The simulations below generate random fields with no true effect, record each field’s <code class="docutils literal notranslate"><span class="pre">zmax</span></code> value, and compare the resulting numerical survival function (the proportion of fields whose <code class="docutils literal notranslate"><span class="pre">zmax</span></code> value exceeds arbitrary <span class="math notranslate nohighlight">\(u\)</span>) with the analytical RFT prediction. RFT’s analytical solution has been validated mathematically elsewhere. The simulation below represents only a numerical validation of RFT’s predictions. Where the analytical and numeric results coincide, a reported <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> may be regarded as accurate. Where they separate, <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> should be interpreted and reported more cautiously.</p>
+<section id="survival-functions-for-gaussian-fields">
+<h3>Survival functions for Gaussian fields<a class="headerlink" href="#survival-functions-for-gaussian-fields" title="Link to this heading">#</a></h3>
+<p>Although RFT is usually applied to test statistic fields, the simplest RFT solutions pertain to Gaussian fields themselves. For Gaussian fields the survival function <span class="math notranslate nohighlight">\(P(z_\mathrm{max} &gt; u)\)</span> can be interpreted as the probability that the maximum value of a random Gaussian field will exceed <span class="math notranslate nohighlight">\(u\)</span>.  RFT’s predictions regarding this probability can be verified numerically simply by generating many Gaussian fields and then calculating the proportion of fields whose maximum value exceeds <span class="math notranslate nohighlight">\(u\)</span>. The figure below indicates the theoretical survival functions for four different smoothness (FWHM) values together with numerically calculated results.</p>
+<a class="only-light reference internal image-reference" href="../_images/p_zmax_gaussian_light.png"><img alt="Simulated and theoretical survival functions of the field maximum for Gaussian random fields" class="align-center only-light" src="../_images/p_zmax_gaussian_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/p_zmax_gaussian_dark.png"><img alt="Simulated and theoretical survival functions of the field maximum for Gaussian random fields" class="align-center only-dark" src="../_images/p_zmax_gaussian_dark.png" style="width: 780px;" />
+</a>
+<p style="text-align: center;"><b>Figure 1</b>: Gaussian random fields (Q = 101); 50,000 fields per FWHM ℹ️</p>
+<br>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">ℹ️ Generating these figures</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The figures on this page can be regenerated with <code class="docutils literal notranslate"><span class="pre">doc/scripts/figures/theory/nonsignificant_results.py</span></code> in the repository.</p>
+</div>
+</details><br>
+<p>These results suggest that the theoretical results are accurate when p is small (p &lt; 0.2) but that numerical results diverge from theoretical values when p is large (p &gt; 0.5). In particular:</p>
+<ul class="simple">
+<li><p>For p &lt; 0.2 the prediction is accurate to within a few percent of the value at every smoothness value.</p></li>
+<li><p>For 0.2 &lt; p &lt; 0.5 the survival functions are qualitatively similar and the theoretical probabilities are still close-to-correct.</p></li>
+<li><p>When the theoretical survival function reaches p = 0.5, the simulated probability is 0.51–0.60.</p></li>
+<li><p>For p &gt; 0.5 the theoretical and numerical survival functions increasingly separate. Theory <em>understates</em> the probability and does so more for smoother fields.</p></li>
+</ul>
+<p>Key numerical results for theoretical RFT p-values are shown in the table below. Each FWHM column contains numerical p-values calculated from simulation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>RFT p</p></th>
+<th class="head"><p>FWHM=5</p></th>
+<th class="head"><p>FWHM=10</p></th>
+<th class="head"><p>FWHM=20</p></th>
+<th class="head"><p>FWHM=40</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.05</p></td>
+<td><p>0.048</p></td>
+<td><p>0.050</p></td>
+<td><p>0.050</p></td>
+<td><p>0.049</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.1</p></td>
+<td><p>0.097</p></td>
+<td><p>0.101</p></td>
+<td><p>0.102</p></td>
+<td><p>0.103</p></td>
+</tr>
+<tr class="row-even"><td><p>0.2</p></td>
+<td><p>0.197</p></td>
+<td><p>0.204</p></td>
+<td><p>0.209</p></td>
+<td><p>0.213</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.3</p></td>
+<td><p>0.298</p></td>
+<td><p>0.311</p></td>
+<td><p>0.322</p></td>
+<td><p>0.333</p></td>
+</tr>
+<tr class="row-even"><td><p>0.5</p></td>
+<td><p>0.507</p></td>
+<td><p>0.527</p></td>
+<td><p>0.557</p></td>
+<td><p>0.603</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.7</p></td>
+<td><p>0.719</p></td>
+<td><p>0.755</p></td>
+<td><p>0.816</p></td>
+<td><p>0.933</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+</section>
+<section id="one-sample-t-fields">
+<h3>One-sample t-fields<a class="headerlink" href="#one-sample-t-fields" title="Link to this heading">#</a></h3>
+<p>The simulations above used <span class="math notranslate nohighlight">\(N\)</span>=50,000 Gaussian random fields to compare theoretical and numerical results, but those simulations are limited to probabilities regarding Gaussian fields themselves. Extending these simulations to RFT predictions regarding test statistics fields (t-fields, F-fields, etc.) requires not <span class="math notranslate nohighlight">\(N\)</span> Gaussian fields but instead <span class="math notranslate nohighlight">\(J\)</span> Gaussian fields for each of <span class="math notranslate nohighlight">\(N\)</span> random datasets. Here <span class="math notranslate nohighlight">\(J\)</span> is relatively small (usually <span class="math notranslate nohighlight">\(J\)</span>&lt;50) to represent small-sample experiments.</p>
+<p>The results in the figure below come from simulations involving sample sizes of <span class="math notranslate nohighlight">\(J\)</span>=5 and <span class="math notranslate nohighlight">\(J\)</span>=20 and smoothness values of FWHM=10 and FWHM=25. <span class="math notranslate nohighlight">\(N\)</span>=20,000 random datasets were generated for each <span class="math notranslate nohighlight">\(J\)</span>-FWHM combination. For each dataset the one-sample t continuum was calculated. The t continuum maxima were compared against the RFT theoretical <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> value for t-fields.</p>
+<a class="only-light reference internal image-reference" href="../_images/p_zmax_ttest_light.png"><img alt="Simulated and theoretical survival functions of the field maximum for one-sample t fields" class="align-center only-light" src="../_images/p_zmax_ttest_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/p_zmax_ttest_dark.png"><img alt="Simulated and theoretical survival functions of the field maximum for one-sample t fields" class="align-center only-dark" src="../_images/p_zmax_ttest_dark.png" style="width: 780px;" />
+</a>
+<p style="text-align: center;"><b>Figure 2</b>: One-sample t fields (Q = 101); 20,000 fields per condition</p>
+<br>
+<p>These t-field results are similar to the Gaussian field results in that:</p>
+<ul class="simple">
+<li><p>p&lt;0.2 theoretical results are accurate</p></li>
+<li><p>0.2&lt;p&lt;0.5 theoretical results are reasonable approximations</p></li>
+<li><p>p&gt;0.5 theoretical results depart from numerical results, especially for smoother fields</p></li>
+</ul>
+</section>
+<section id="why-the-departure-occurs">
+<h3>Why the departure occurs<a class="headerlink" href="#why-the-departure-occurs" title="Link to this heading">#</a></h3>
+<p>Random field theory gives the probability that the field’s maximum exceeds a height <span class="math notranslate nohighlight">\(u\)</span> as <span class="math notranslate nohighlight">\(1 - \exp(-\mathrm{E}[\chi(u)])\)</span>, where <span class="math notranslate nohighlight">\(\mathrm{E}[\chi(u)]\)</span> is the expected Euler characteristic of the excursion set above <span class="math notranslate nohighlight">\(u\)</span> (in one dimension the expected number of upcrossings). For high thresholds <span class="math notranslate nohighlight">\(\mathrm{E}[\chi(u)]\)</span> is small. This expression then equals <span class="math notranslate nohighlight">\(\mathrm{E}[\chi(u)]\)</span> and provides a tight upper probability bound. This high-<span class="math notranslate nohighlight">\(u\)</span> regime corresponds to small p-values. For low <span class="math notranslate nohighlight">\(u\)</span> thresholds (and high p-values) <span class="math notranslate nohighlight">\(\mathrm{E}[\chi(u)]\)</span> approaches or exceeds 1. <span class="math notranslate nohighlight">\(1 - \exp(-\mathrm{E}[\chi(u)])\)</span> then falls below the true exceedance probability and theoretical p-values are too small.</p>
+</section>
+</section>
+<section id="reporting-rft-p-zmax-values">
+<span id="2-reporting-rft-p_zmax-values"></span><h2>2. Reporting RFT p_zmax values<a class="headerlink" href="#reporting-rft-p-zmax-values" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Report <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> for significant and non-significant results alike. For p &lt; 0.2 the value is accurate. Up to p ≈ 0.5 it remains close (within about 0.1) and the simulated and theoretical curves are qualitatively the same.</p></li>
+<li><p>For p &gt; 0.5, <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> values are approximate. They are understated by an amount that grows with p and with smoothness. To avoid misreporting p-values consider using “p &gt; 0.5”.</p></li>
+<li><p>Alternatively use nonparametric inference (<code class="docutils literal notranslate"><span class="pre">method='perm'</span></code>; see section 4) because it yields precise p-values across all p-value ranges.</p></li>
+<li><p>If p-values are large, optionally mention that inaccuracies associated with large p-values are inconsequential for classical hypothesis testing, because RFT’s p-values are accurate when near α.</p></li>
+<li><p>Do not directly compare large <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> values across smoothness values.</p></li>
+<li><p>Do not use p-values as likelihoods in a further analysis (for example in a Bayesian or meta-analytic combination) and do not interpret them in terms of effect sizes.</p></li>
+</ul>
+</section>
+<section id="spm1d-warnings-related-to-p-zmax">
+<span id="3-spm1d-warnings-related-to-p_zmax"></span><h2>3. spm1d warnings related to p_zmax<a class="headerlink" href="#spm1d-warnings-related-to-p-zmax" title="Link to this heading">#</a></h2>
+<p><strong>spm1d</strong> does not generate any warnings associated with the domain-level <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> probability; users should follow the reporting recommendations above.</p>
+<p>However, <strong>spm1d</strong> does issue warnings for point-level p-values <code class="docutils literal notranslate"><span class="pre">p_point</span></code>:</p>
+<div class="spm1d-warning highlight-text notranslate"><div class="highlight"><pre><span></span>SPM1DUserWarning: Random field theory point-level p-values (p_point) are accurate only when small (p &lt; 0.2), approximately accurate when moderate (p &lt; 0.5) but increasingly approximate for large p-values (p &gt; 0.5). You may validly use p-values for reporting, but please be cautious about how large p-values are interpreted, and please never use p-values as likelihoods in further analyses. See the "Reporting p values" documentation page for more details.
+</pre></div>
+</div>
+<p>This warning is raised only when accessing <code class="docutils literal notranslate"><span class="pre">p_point</span></code> values and only once per Python session. This warning can be silenced with <code class="docutils literal notranslate"><span class="pre">spm1d.settings.enable_warnings(</span> <span class="pre">False</span> <span class="pre">)</span></code> or using a filter on <code class="docutils literal notranslate"><span class="pre">SPM1DUserWarning</span></code> (see <a class="reference internal" href="../api/errors.html"><span class="std std-doc">Errors and warnings</span></a>).</p>
+</section>
+<section id="p-zmax-accuracy-for-other-methods">
+<span id="4-p_zmax-accuracy-for-other-methods"></span><h2>4. p_zmax accuracy for other methods<a class="headerlink" href="#p-zmax-accuracy-for-other-methods" title="Link to this heading">#</a></h2>
+<p>The limitation described above applies only to the RFT method. Nevertheless the other methods have other limits because the meaning of <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> varies slightly between methods.</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">method='perm'</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> is the proportion of permutations whose field maximum is at least the observed extreme. This probability is calculated directly from the simulated permutation distribution and therefore embodies the limitations of all Monte Carlo estimates. The smallest reportable value is 1/<code class="docutils literal notranslate"><span class="pre">nperm</span></code> (0.0001 for the default 10,000 permutations). The precision is about <span class="math notranslate nohighlight">\(\sqrt{p(1-p)/\mathrm{nperm}}\)</span> (±0.005 at p = 0.5 with 10,000 permutations). Since it is calculated from a numerical distribution, large p-values are as accurate as small ones.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">method='bonf'</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> is the Bonferroni-corrected p-value of the maximum test statistic value: <span class="math notranslate nohighlight">\(\min(1, Q\,p_u)\)</span>, where <span class="math notranslate nohighlight">\(p_u\)</span> is the uncorrected pointwise p-value and <span class="math notranslate nohighlight">\(Q\)</span> is the number of domain points. It is an upper bound on the family-wise p-value and is approximately exact only for small p-values and <span class="math notranslate nohighlight">\(Q\)</span> independent tests. Bonferroni-corrected p-values are conservative unless the continuum data are perfectly rough (i.e., perfectly uncorrelated). Bonferroni <code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> values should generally not be reported because they are almost always overly conservative. The only exception is to report them as upper probability bounds.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">method='fdr'</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> is the smallest Benjamini–Hochberg adjusted p-value in the continuum. It is the smallest false discovery rate at which any point would be declared significant. It is not the probability that the maximum exceeds the observed value. A possible way to report this value is: “the smallest FDR-adjusted p-value was x”.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">method='uncorr'</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">p_zmax</span></code> is the uncorrected point p-value of the extreme. It ignores multiple comparisons across the domain and is therefore invalid for 1D inference. This method is provided only as a baseline against which the other methods’ results can be compared. Results from <code class="docutils literal notranslate"><span class="pre">method='uncorr'</span></code> should therefore not be reported. <strong>spm1d</strong> thus raises an <code class="docutils literal notranslate"><span class="pre">SPM1DUncorrWarning</span></code> on every use of the method. This warning can nevertheless be deliberately silenced if you wish to explore the differences amongst the various inference methods (see <a class="reference internal" href="../api/errors.html"><span class="std std-doc">Errors and warnings</span></a>).</p>
+</dd>
+</dl>
+<br>
+<br>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="roi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Regions of interest</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="posthoc.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Post hoc tests</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy-of-rft-p-zmax-values">1. Accuracy of RFT p_zmax values</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#survival-functions-for-gaussian-fields">Survival functions for Gaussian fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-sample-t-fields">One-sample t-fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-departure-occurs">Why the departure occurs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-rft-p-zmax-values">2. Reporting RFT p_zmax values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d-warnings-related-to-p-zmax">3. spm1d warnings related to p_zmax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p-zmax-accuracy-for-other-methods">4. p_zmax accuracy for other methods</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

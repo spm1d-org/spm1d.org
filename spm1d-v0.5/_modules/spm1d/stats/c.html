@@ -1,0 +1,1258 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spm1d.stats.c &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/spm1d/stats/c';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for spm1d.stats.c</h1><div class="highlight"><pre>
+<span></span><span class="sd">'''</span>
+<span class="sd">Uniform interface to the spm1d.stats procedures.</span>
+
+<span class="sd">All procedures in this module are called in the same way::</span>
+
+<span class="sd">    spm1d.stats.c.TESTNAME(y, x, **kwargs)</span>
+
+<span class="sd">``y`` is the dependent variable and ``x`` holds the independent variables as a</span>
+<span class="sd">``(J,)`` or ``(J,nfactors)`` array. Two-sample and paired procedures split</span>
+<span class="sd">``y`` into two groups using sorted labels in ``x``.</span>
+<span class="sd">'''</span>
+
+<span class="c1"># Copyright (C) 2026  Todd Pataky</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
+
+
+<span class="c1">#  ------------------------------------------------------------- pass-through</span>
+<span class="c1">#  These already take (y, x). The wrappers only give them uniform docstrings.</span>
+
+<div class="viewcode-block" id="ttest">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.ttest">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ttest</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-sample t test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- datum as a scalar for 0D data or a scalar or ``(Q,)`` array for</span>
+<span class="sd">      1D data (default 0)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.ttest`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y,   = spm1d.rng.ttest( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.ttest( y, 0 ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.ttest`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">ttest</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="regress">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.regress">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">regress</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Linear regression.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- independent variable as a ``(J,)`` array</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.regress`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.regress( J=12, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.regress( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.regress`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">regress</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="anova1">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova1">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova1</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-way ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- group labels as a ``(J,)`` array with one integer label per group</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova1`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.anova1( nlevels=3, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova1( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova1`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova1</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="hotellings">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.hotellings">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hotellings</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-sample Hotelling's T2 test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- datum as a scalar or ``(I,)`` array for 0D data or a scalar or</span>
+<span class="sd">      ``(Q,I)`` array for 1D data (default zero)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.hotellings`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y,   = spm1d.rng.hotellings( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.hotellings( y ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.hotellings`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">hotellings</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="cca">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.cca">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cca</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Canonical correlation analysis.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- independent variable as a ``(J,)`` array</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.cca`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.cca( J=12, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.cca( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.cca`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">cca</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="manova1">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.manova1">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">manova1</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-way MANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- group labels as a ``(J,)`` array with one integer label per group</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.manova1`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.manova1( nlevels=3, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.manova1( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.manova1`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">manova1</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#  ---------------------------------------------------------------- factorial</span>
+<span class="c1">#  one column of "x" per factor in the procedure's own argument order</span>
+
+<div class="viewcode-block" id="anova1rm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova1rm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova1rm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-way repeated-measures ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- condition and subject labels as a ``(J,2)`` array (columns</span>
+<span class="sd">      condition and subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova1rm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, SUBJ = spm1d.rng.anova1rm( nlevels=3, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova1rm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova1rm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova1rm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova2">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-way ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,2)`` array (columns A and B)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova2`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B = spm1d.rng.anova2( nlevels=(2, 3), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova2( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova2`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova2</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova2nested">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova2nested">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova2nested</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-way nested ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,2)`` array (columns A and B nested in A)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova2nested`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B = spm1d.rng.anova2( nlevels=(2, 3), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova2nested( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova2nested`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova2nested</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova2onerm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova2onerm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova2onerm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-way mixed ANOVA with factor A between subjects and factor B within</span>
+<span class="sd">    subjects.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor and subject labels as a ``(J,3)`` array (columns A, B and</span>
+<span class="sd">      subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova2onerm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, SUBJ = spm1d.rng.anova2onerm( nlevels=(2, 3), nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova2onerm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova2onerm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova2onerm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova2rm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova2rm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova2rm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-way repeated-measures ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor and subject labels as a ``(J,3)`` array (columns A, B and</span>
+<span class="sd">      subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova2rm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, SUBJ = spm1d.rng.anova2rm( nlevels=(2, 3), nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova2rm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova2rm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova2rm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova3">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova3">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova3</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,3)`` array (columns A, B and C)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova3`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C = spm1d.rng.anova3( nlevels=(2, 2, 2), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova3( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova3`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova3</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova3nested">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova3nested">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova3nested</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way nested ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,3)`` array (columns A, B nested in A and</span>
+<span class="sd">      C nested in B)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova3nested`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C = spm1d.rng.anova3( nlevels=(2, 2, 2), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova3nested( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova3nested`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova3nested</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova3onerm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova3onerm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova3onerm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way mixed ANOVA with factors A and B between subjects and factor C</span>
+<span class="sd">    within subjects.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor and subject labels as a ``(J,4)`` array (columns A, B, C</span>
+<span class="sd">      and subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova3onerm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C, SUBJ = spm1d.rng.anova3onerm( nlevels=(2, 2, 2), nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova3onerm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova3onerm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova3onerm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova3rm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova3rm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova3rm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way repeated-measures ANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor and subject labels as a ``(J,4)`` array (columns A, B, C</span>
+<span class="sd">      and subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova3rm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C, SUBJ = spm1d.rng.anova3rm( nlevels=(2, 2, 2), nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova3rm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova3rm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova3rm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="anova3tworm">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.anova3tworm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">anova3tworm</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way mixed ANOVA with factor A between subjects and factors B and C</span>
+<span class="sd">    within subjects.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- factor and subject labels as a ``(J,4)`` array (columns A, B, C</span>
+<span class="sd">      and subject)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.anova3tworm`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C, SUBJ = spm1d.rng.anova3tworm( nlevels=(2, 2, 2), nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C, SUBJ] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.anova3tworm( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.anova3tworm`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">anova3tworm</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="manova2">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.manova2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">manova2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-way MANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,2)`` array (columns A and B)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.manova2`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B = spm1d.rng.manova2( nlevels=(2, 3), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.manova2( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.manova2`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">manova2</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="manova3">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.manova3">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">manova3</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Three-way MANOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- factor labels as a ``(J,3)`` array (columns A, B and C)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPMList** as returned by</span>
+<span class="sd">      :func:`spm1d.stats.manova3`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, B, C = spm1d.rng.manova3( nlevels=(2, 2, 2), nsubj=5, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, B, C] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.manova3( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.manova3`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">manova3</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">x</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="mancova">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.mancova">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mancova</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-way MANCOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- group labels and covariates as a ``(J,1+k)`` array (columns group</span>
+<span class="sd">      and k covariates)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.mancova`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, cov = spm1d.rng.mancova( nlevels=3, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, cov] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.mancova( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.mancova`</span>
+<span class="sd">    '''</span>
+    <span class="c1">#  one factor column followed by the covariate column(s)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">mancova</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">x</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span> <span class="k">else</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ancova">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.ancova">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ancova</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One-way ANCOVA.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- group labels and covariates as a ``(J,1+k)`` array (columns group</span>
+<span class="sd">      and k covariates)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.ancova`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, A, cov = spm1d.rng.ancova( nlevels=3, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; x    = np.column_stack( [A, cov] )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.ancova( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.ancova`</span>
+<span class="sd">    '''</span>
+    <span class="c1">#  one factor column followed by the covariate column(s)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">ancova</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">x</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span> <span class="k">else</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#  ------------------------------------------------------------- group-split</span>
+<span class="c1">#  "x" holds two labels. The procedure wants the two groups separately.</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="n">ux</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ux</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'This procedure needs exactly two groups; "x" holds </span><span class="si">{</span><span class="n">ux</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s1">.'</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">y</span><span class="p">[</span><span class="n">x</span> <span class="o">==</span> <span class="n">ux</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">y</span><span class="p">[</span><span class="n">x</span> <span class="o">==</span> <span class="n">ux</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+
+<div class="viewcode-block" id="hotellings2">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.hotellings2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hotellings2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-sample Hotelling's T2 test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- group labels as a ``(J,)`` array with two integer group</span>
+<span class="sd">      indicators (e.g., 0 and 1)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.hotellings2`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.manova1( nlevels=2, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.hotellings2( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.hotellings2`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">hotellings2</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="hotellings_paired">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.hotellings_paired">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hotellings_paired</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Paired Hotelling's T2 test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,I)`` array for 0D data or a</span>
+<span class="sd">      ``(J,Q,I)`` array for 1D data</span>
+<span class="sd">    - *x* --- condition labels as a ``(J,)`` array with two integer condition</span>
+<span class="sd">      indicators (e.g., 0 and 1). Both conditions must have the same subject</span>
+<span class="sd">      order</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.hotellings_paired`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; g    = spm1d.rng.ANOVA( (2,), rm='A', nsubj=8, Q=101, fwhm=20, ncomp=3, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; y, x, SUBJ = g.random().astuple()</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.hotellings_paired( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.hotellings_paired`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">hotellings_paired</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ttest2">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.ttest2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ttest2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Two-sample t test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- group labels as a ``(J,)`` array with two integer group</span>
+<span class="sd">      indicators (e.g., 0 and 1)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.ttest2`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x = spm1d.rng.anova1( nlevels=2, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.ttest2( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.ttest2`</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">ttest2</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ttest_paired">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.ttest_paired">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ttest_paired</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Paired t test.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- dependent variable as a ``(J,)`` array for 0D data or a ``(J,Q)``</span>
+<span class="sd">      array for 1D data</span>
+<span class="sd">    - *x* --- condition labels as a ``(J,)`` array with two integer condition</span>
+<span class="sd">      indicators (e.g., 0 and 1). Both conditions must have the same subject</span>
+<span class="sd">      order</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object as returned by</span>
+<span class="sd">      :func:`spm1d.stats.ttest_paired`</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y, x, SUBJ = spm1d.rng.anova1rm( nlevels=2, nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.ttest_paired( y, x ).inference( 0.05 )</span>
+
+<span class="sd">    See :func:`spm1d.stats.ttest_paired`</span>
+<span class="sd">    '''</span>
+    <span class="c1">#  "ttest_paired" is called directly rather than "ttest(y0 - y1, 0)" so</span>
+    <span class="c1">#  that the paired procedure itself is exercised.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">ttest_paired</span> <span class="k">as</span> <span class="n">f</span>
+    <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#  ------------------------------------------------------------------ the odd one</span>
+
+<div class="viewcode-block" id="normality">
+<a class="viewcode-back" href="../../../api/spm1d_stats_c.html#spm1d.stats.c.normality">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normality</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    D'Agostino-Pearson K2 normality test of residuals.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *y* --- residuals as a ``(J,)`` array for 0D data or a ``(J,Q)`` array</span>
+<span class="sd">      for 1D data</span>
+<span class="sd">    - *x* --- ignored</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - **SPM0D** or **SPM1D** object</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; y,   = spm1d.rng.ttest( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">        &gt;&gt;&gt; t    = spm1d.stats.ttest( y, 0 )</span>
+<span class="sd">        &gt;&gt;&gt; spmi = spm1d.stats.c.normality( t.residuals ).inference( 0.05 )</span>
+
+<span class="sd">    See the ``test_normality`` method in :doc:`/api/classes`.</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">_diag</span><span class="o">.</span><span class="n">normality</span> <span class="kn">import</span><span class="w"> </span><span class="nn">normality_residuals</span>
+    <span class="k">return</span> <span class="n">normality_residuals</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

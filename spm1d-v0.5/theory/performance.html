@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>spm1d Performance &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory/performance';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="2D data" href="data2d.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Theory</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data2d.html">2D data</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>spm1d Performance</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-iid-gaussian-data">Baseline: IID Gaussian data</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d-defaults">spm1d defaults</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imposing-an-iid-assumption">Imposing an IID assumption</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heteroscedasticity-and-nonsphericity">Heteroscedasticity and nonsphericity</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="spm1d-performance">
+<h1>spm1d Performance<a class="headerlink" href="#spm1d-performance" title="Link to this heading">#</a></h1>
+<p>This page reports false positive rate (FPR) and related results for <strong>spm1d</strong> procedures that were derived from numerical simulations. These FPR results form the basis for the <strong>spm1d</strong> 0.5 defaults (e.g., <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code>) and for various warnings that <strong>spm1d</strong> produces (see <a class="reference internal" href="../api/errors.html"><span class="std std-doc">Errors and warnings</span></a>).</p>
+<p>The scripts that were used to generate the results below require hundreds of hours to run, so they are not provided as part of this documentation. For users interested in replicating these results, you may wish to use <code class="docutils literal notranslate"><span class="pre">spm1d.util._val</span></code> ℹ️, which offers a high-level interface for running FPR validation simulations:</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">ℹ️ spm1d.util._val</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">spm1d.util._val</span></code> subpackage is designed for internal simulation purposes and is not directly supported. Feel free to use this module but please do not request support for it. A more user-friendly validation package may be developed for a future <strong>spm1d</strong> release.</p>
+</div>
+</details><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spm1d</span>
+<span class="n">fn</span>  <span class="o">=</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="mi">0</span> <span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span> <span class="mi">8</span> <span class="p">)</span>
+<span class="n">validator</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">_val</span><span class="o">.</span><span class="n">val</span><span class="p">(</span> <span class="n">fn</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">niter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">progress_bar</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">validator</span><span class="o">.</span><span class="n">results</span> <span class="p">)</span>
+</pre></div>
+</div>
+<p>The code above yields results like this, where <code class="docutils literal notranslate"><span class="pre">p</span></code> is the FPR:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SimulationResults</span>
+  <span class="n">n</span>       <span class="o">=</span> <span class="mi">1000</span>
+  <span class="n">x</span>       <span class="o">=</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,)</span> <span class="n">array</span>
+  <span class="n">xc</span>      <span class="o">=</span> <span class="mf">0.05000</span>
+  <span class="n">p</span>       <span class="o">=</span> <span class="mf">0.05700</span>
+  <span class="n">tol</span>     <span class="o">=</span> <span class="mf">0.02068</span>
+  <span class="n">isvalid</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<br>
+<p>All results below are FPRs for null data (a true effect of zero) at α = 0.05. The Monte Carlo standard error for α = 0.05 is about 0.007, 0.005 and 0.0022 for 1000, 2000 and 10,000 datasets, respectively. Related background is available here:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="unequal_var.html"><span class="std std-doc">Unequal variances</span></a></p></li>
+<li><p><a class="reference internal" href="nonsphericity.html"><span class="std std-doc">Non-sphericity</span></a></p></li>
+<li><p><a class="reference internal" href="multifactor_rm.html"><span class="std std-doc">Multi-factor repeated-measures designs</span></a></p></li>
+</ul>
+<br>
+<section id="baseline-iid-gaussian-data">
+<h2>Baseline: IID Gaussian data<a class="headerlink" href="#baseline-iid-gaussian-data" title="Link to this heading">#</a></h2>
+<p>The first question is whether the procedures hold at α = 0.05 under ideal circumstances of independent, identically distributed (IID) Gaussian data. Every <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedure was tested using null data that had these properties:</p>
+<ul class="simple">
+<li><p>IID Gaussian data (N(0, 1) for 0D, and smooth Gaussian random fields with Q = 101 and FWHM = 20 for 1D)</p></li>
+<li><p>equal variances and no factor or covariate effect</p></li>
+<li><p>independent vector components (I = 3) for multivariate procedures</p></li>
+<li><p>balanced designs with 20 observations per group or cell (20 subjects per group in repeated-measures designs). J therefore ranges from 20 (<code class="docutils literal notranslate"><span class="pre">ttest</span></code>) to 240 (<code class="docutils literal notranslate"><span class="pre">anova3onerm</span></code>)</p></li>
+</ul>
+<p>Inference was conducted with 10,000 datasets per procedure. Figures depict FPRs for every procedure with one dot per effect for multi-effect designs. The gray band is the 95% Monte Carlo interval for a true rate of 0.05 (0.046–0.054).</p>
+<section id="spm1d-defaults">
+<h3>spm1d defaults<a class="headerlink" href="#spm1d-defaults" title="Link to this heading">#</a></h3>
+<p>Calling each <strong>spm1d</strong> procedure with its default arguments yielded the FPR results below.</p>
+<a class="only-light reference internal image-reference" href="../_images/baseline_fpr_light.png"><img alt="False positive rates of every spm1d.stats procedure on iid Gaussian null data, 0D and 1D" class="align-center only-light" src="../_images/baseline_fpr_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/baseline_fpr_dark.png"><img alt="False positive rates of every spm1d.stats procedure on iid Gaussian null data, 0D and 1D" class="align-center only-dark" src="../_images/baseline_fpr_dark.png" style="width: 780px;" />
+</a>
+<p>Most FPR values are close to 0.05 and nearly all lie inside the 95% Monte Carlo interval.</p>
+<p>The only procedure below the interval in both 0D and 1D is <code class="docutils literal notranslate"><span class="pre">anova1rm</span></code>, demonstrating conservatism due to its within-subject covariance estimates.</p>
+</section>
+<section id="imposing-an-iid-assumption">
+<h3>Imposing an IID assumption<a class="headerlink" href="#imposing-an-iid-assumption" title="Link to this heading">#</a></h3>
+<p>The same datasets were re-analyzed with <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> passed to every procedure that accepts the <code class="docutils literal notranslate"><span class="pre">cov_model</span></code> keyword argument. Other procedures (<code class="docutils literal notranslate"><span class="pre">ttest</span></code>, <code class="docutils literal notranslate"><span class="pre">ttest_paired</span></code>, <code class="docutils literal notranslate"><span class="pre">regress</span></code>, <code class="docutils literal notranslate"><span class="pre">cca</span></code>, <code class="docutils literal notranslate"><span class="pre">hotellings</span></code> and <code class="docutils literal notranslate"><span class="pre">hotellings_paired</span></code>) are excluded below.</p>
+<a class="only-light reference internal image-reference" href="../_images/baseline_fpr_iid_light.png"><img alt="False positive rates of every spm1d.stats procedure on iid Gaussian null data with cov_model='iid', 0D and 1D" class="align-center only-light" src="../_images/baseline_fpr_iid_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/baseline_fpr_iid_dark.png"><img alt="False positive rates of every spm1d.stats procedure on iid Gaussian null data with cov_model='iid', 0D and 1D" class="align-center only-dark" src="../_images/baseline_fpr_iid_dark.png" style="width: 780px;" />
+</a>
+<p>Generally tighter convergence to the expected FPR 0.05 is observed.</p>
+<br>
+</section>
+</section>
+<section id="heteroscedasticity-and-nonsphericity">
+<h2>Heteroscedasticity and nonsphericity<a class="headerlink" href="#heteroscedasticity-and-nonsphericity" title="Link to this heading">#</a></h2>
+<p>The figure below shows FPRs for random data that violate the assumption of equal variances (heteroscedasticity) or the assumption of sphericity (nonsphericity). Red dots are results for <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code>, which assumes equal variances and sphericity. Cyan dots are results for <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code>, which corrects for unequal variances and nonsphericity. The numbers after each procedure name are the group sizes, or the number of conditions × the number of subjects for <code class="docutils literal notranslate"><span class="pre">anova1rm</span></code>.</p>
+<a class="only-light reference internal image-reference" href="../_images/violation_fpr_light.png"><img alt="False positive rates under heteroscedasticity and nonsphericity for cov_model='iid' and cov_model='unstructured', 0D and 1D" class="align-center only-light" src="../_images/violation_fpr_light.png" style="width: 780px;" />
+</a>
+<a class="only-dark reference internal image-reference" href="../_images/violation_fpr_dark.png"><img alt="False positive rates under heteroscedasticity and nonsphericity for cov_model='iid' and cov_model='unstructured', 0D and 1D" class="align-center only-dark" src="../_images/violation_fpr_dark.png" style="width: 780px;" />
+</a>
+<p>When its assumptions are violated <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> can yield FPRs far greater than 0.05, especially for 1D data and for unequal group sizes. Corrections through <code class="docutils literal notranslate"><span class="pre">cov_model='unstructured'</span></code> yield FPRs much closer to 0.05. In <strong>spm1d</strong> 0.5 the multi-factor repeated-measures procedures (e.g., <code class="docutils literal notranslate"><span class="pre">anova3onerm</span></code>) accept only <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> (see <a class="reference internal" href="multifactor_rm.html"><span class="std std-doc">Multi-factor repeated-measures designs</span></a>).</p>
+<br>
+<br>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="data2d.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">2D data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="references.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">References</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-iid-gaussian-data">Baseline: IID Gaussian data</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d-defaults">spm1d defaults</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imposing-an-iid-assumption">Imposing an IID assumption</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heteroscedasticity-and-nonsphericity">Heteroscedasticity and nonsphericity</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

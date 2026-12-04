@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spm1d.plot._clusters &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/spm1d/plot/_clusters';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for spm1d.plot._clusters</h1><div class="highlight"><pre>
+<span></span>
+<span class="sd">'''</span>
+<span class="sd">Cluster extent plots.</span>
+<span class="sd">'''</span>
+
+<span class="c1"># Copyright (C) 2026  Todd Pataky</span>
+
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_style</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_list</span><span class="p">(</span><span class="n">spmi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''List of SPMi objects and their row labels.'''</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="p">):</span>
+        <span class="n">spms</span>   <span class="o">=</span> <span class="nb">list</span><span class="p">(</span> <span class="n">spmi</span> <span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="s1">'labels'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="s1">'effect_labels'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">spms</span><span class="p">)</span> <span class="p">]</span>
+        <span class="k">return</span> <span class="n">spms</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">spmi</span><span class="p">],</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_inference</span><span class="p">(</span><span class="n">spms</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">spms</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">s</span><span class="p">,</span> <span class="s1">'isinference'</span><span class="p">,</span> <span class="kc">False</span> <span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DTypeError</span>
+            <span class="k">raise</span> <span class="n">SPM1DTypeError</span><span class="p">(</span> <span class="s1">'cluster plots need an inference result (the output of "inference"), not a raw SPM'</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">s</span><span class="p">,</span> <span class="s1">'dim'</span><span class="p">,</span> <span class="mi">1</span> <span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DNotImplementedError</span>
+            <span class="k">raise</span> <span class="n">SPM1DNotImplementedError</span><span class="p">(</span> <span class="s1">'cluster plots are for 1D results. A 0D result has no clusters.'</span> <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_colors</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span> <span class="n">_style</span><span class="o">.</span><span class="n">ink</span><span class="p">()</span> <span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">color</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">color</span><span class="p">,</span> <span class="nb">str</span> <span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span> <span class="n">color</span> <span class="p">)</span> <span class="o">==</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span> <span class="n">color</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">color</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span> <span class="n">color</span> <span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">color</span> <span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span> <span class="n">color</span> <span class="p">]</span> <span class="o">*</span> <span class="n">n</span>                    <span class="c1"># one RGB(A) tuple</span>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">color</span> <span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_segments</span><span class="p">(</span><span class="n">spmi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    One broken_barh segment (start, width) per cluster of one result.</span>
+<span class="sd">    '''</span>
+    <span class="n">clusters</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="s1">'clusters'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">c</span><span class="o">.</span><span class="n">_bbar</span>  <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">clusters</span> <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_all_segments</span><span class="p">(</span><span class="n">spmi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''All broken_barh segments of one result.'''</span>
+    <span class="n">clusters</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="s1">'clusters'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span> <span class="n">seg</span>  <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">clusters</span>  <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">_bbars</span> <span class="p">]</span>
+
+
+<span class="c1">#  Bars and bands are outlined in the axes background color so that clusters</span>
+<span class="c1">#  less than a pixel apart keep a visible gap.</span>
+<span class="n">_SEPARATOR_LW</span> <span class="o">=</span> <span class="mf">1.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_separator</span><span class="p">(</span><span class="n">ax</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Separator color for adjacent clusters.</span>
+<span class="sd">    '''</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_facecolor</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">colors</span> <span class="k">as</span> <span class="n">mcolors</span>
+    <span class="k">if</span> <span class="n">c</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">mcolors</span><span class="o">.</span><span class="n">to_rgba</span><span class="p">(</span> <span class="n">c</span> <span class="p">)[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_style</span><span class="o">.</span><span class="n">background</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">c</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ptext</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s1">'p &lt; 0.001'</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="mf">0.001</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span> <span class="s1">'p = </span><span class="si">%.3f</span><span class="s1">'</span> <span class="o">%</span> <span class="n">p</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">''</span> <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_colored_ticklabels</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">label_colors</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Color y tick label parts as specified in ``label_colors``.</span>
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.offsetbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextArea</span><span class="p">,</span> <span class="n">HPacker</span><span class="p">,</span> <span class="n">AnchoredOffsetbox</span>
+    <span class="n">ink</span> <span class="o">=</span> <span class="n">_style</span><span class="o">.</span><span class="n">ink</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">yy</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">ys</span><span class="p">,</span> <span class="n">labels</span> <span class="p">):</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span> <span class="nb">str</span><span class="p">(</span><span class="n">label</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span> <span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span><span class="p">:</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">TextArea</span><span class="p">(</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">textprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">ink</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">)</span> <span class="p">)</span> <span class="p">)</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">TextArea</span><span class="p">(</span> <span class="n">tok</span><span class="p">,</span> <span class="n">textprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">label_colors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">ink</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">)</span> <span class="p">)</span> <span class="p">)</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">AnchoredOffsetbox</span><span class="p">(</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'center right'</span><span class="p">,</span> <span class="n">child</span><span class="o">=</span><span class="n">HPacker</span><span class="p">(</span> <span class="n">children</span><span class="o">=</span><span class="n">parts</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="mi">0</span> <span class="p">),</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                 <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">yy</span><span class="p">),</span> <span class="n">bbox_transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">get_yaxis_transform</span><span class="p">(),</span> <span class="n">pad</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">borderpad</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_artist</span><span class="p">(</span> <span class="n">box</span> <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span> <span class="n">ys</span> <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span> <span class="p">[</span><span class="s1">''</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span> <span class="p">)</span>
+
+
+<div class="viewcode-block" id="plot_cluster_bars">
+<a class="viewcode-back" href="../../../api/plot.html#spm1d.plot.plot_cluster_bars">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_bars</span><span class="p">(</span><span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pvalues</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                      <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label_colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Plot suprathreshold clusters as horizontal bars (one row per result).</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *spmi* --- inference SPM or list of inference SPMs (one row per element)</span>
+<span class="sd">    - *ax* --- axes [default: matplotlib.pyplot.gca()]</span>
+<span class="sd">    - *color* --- one color for all bars or one color per row</span>
+<span class="sd">    - *height* --- bar height [default: 0.35]</span>
+<span class="sd">    - *labels* --- y tick labels (one per row) [default: list labels if</span>
+<span class="sd">      present]</span>
+<span class="sd">    - *pvalues* --- if True, write cluster p values above bars</span>
+<span class="sd">    - *fontsize* --- p value font size</span>
+<span class="sd">    - *tidy* --- if True (default), hide y ticks and top, left and right spines</span>
+<span class="sd">    - *transform*, *y* --- for plotting inside another plot</span>
+<span class="sd">    - *label_colors* --- dict mapping row label parts to colors (e.g., ``{'A0':</span>
+<span class="sd">      'C0', 'A1': 'C1'}``)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - axes</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        A strip of cluster bars beneath a plot of the data.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; from matplotlib import pyplot as plt</span>
+<span class="sd">        &gt;&gt;&gt; dataset = jd.PlantarArchAngle()</span>
+<span class="sd">        &gt;&gt;&gt; y, A    = dataset.y, dataset.x  # (20,101) array and (20,) array</span>
+<span class="sd">        &gt;&gt;&gt; y0, y1  = y[ A == 0 ], y[ A == 1 ]</span>
+<span class="sd">        &gt;&gt;&gt; spmi    = spm1d.stats.ttest_paired( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">        &gt;&gt;&gt; fig, (ax0, ax1) = plt.subplots( 2, 1, sharex=True, gridspec_kw=dict( height_ratios=[9, 1] ) )</span>
+<span class="sd">        &gt;&gt;&gt; h0 = spm1d.plot.plot_mean_sd( y0, ax=ax0 )</span>
+<span class="sd">        &gt;&gt;&gt; h1 = spm1d.plot.plot_mean_sd( y1, ax=ax0, linecolor='r', facecolor='r' )</span>
+<span class="sd">        &gt;&gt;&gt; ax = spm1d.plot.plot_cluster_bars( spmi, ax=ax1 )</span>
+<span class="sd">        &gt;&gt;&gt; plt.show()</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+    <span class="n">ax</span>           <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span> <span class="k">if</span> <span class="p">(</span><span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="n">ax</span>
+    <span class="n">spms</span><span class="p">,</span> <span class="n">lab0</span>   <span class="o">=</span> <span class="n">_as_list</span><span class="p">(</span> <span class="n">spmi</span> <span class="p">)</span>
+    <span class="n">_check_inference</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="n">n</span>            <span class="o">=</span> <span class="nb">len</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="n">labels</span>       <span class="o">=</span> <span class="n">lab0</span> <span class="k">if</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+    <span class="n">colors</span>       <span class="o">=</span> <span class="n">_colors</span><span class="p">(</span> <span class="n">color</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ys</span>       <span class="o">=</span> <span class="p">[</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span>  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">]</span>          <span class="c1"># first row on top</span>
+        <span class="n">h</span>        <span class="o">=</span> <span class="mf">0.35</span> <span class="k">if</span> <span class="p">(</span><span class="n">height</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span> <span class="n">height</span> <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ys</span>       <span class="o">=</span> <span class="p">[</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span> <span class="n">y</span> <span class="p">)</span> <span class="k">else</span> <span class="p">[</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">y</span> <span class="p">]</span>
+        <span class="n">h</span>        <span class="o">=</span> <span class="mf">0.05</span> <span class="k">if</span> <span class="p">(</span><span class="n">height</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span> <span class="n">height</span> <span class="p">)</span>
+    <span class="n">tkw</span>          <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="p">(</span><span class="n">transform</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span> <span class="p">)</span>
+    <span class="n">sep</span>          <span class="o">=</span> <span class="n">_separator</span><span class="p">(</span> <span class="n">ax</span> <span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">spms</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">colors</span> <span class="p">):</span>
+        <span class="n">segs</span>     <span class="o">=</span> <span class="n">_all_segments</span><span class="p">(</span> <span class="n">s</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">segs</span><span class="p">:</span>
+            <span class="n">ekw</span>  <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">edgecolors</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">_SEPARATOR_LW</span> <span class="p">)</span>
+            <span class="n">ekw</span><span class="o">.</span><span class="n">update</span><span class="p">(</span> <span class="n">kwargs</span> <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">broken_barh</span><span class="p">(</span> <span class="n">segs</span><span class="p">,</span> <span class="p">(</span><span class="n">yy</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">facecolors</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="o">**</span><span class="n">tkw</span><span class="p">,</span> <span class="o">**</span><span class="n">ekw</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">pvalues</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">cl</span><span class="p">,</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">s</span><span class="o">.</span><span class="n">clusters</span><span class="p">,</span> <span class="n">_segments</span><span class="p">(</span> <span class="n">s</span> <span class="p">)</span> <span class="p">):</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span> <span class="n">x0</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">yy</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">_ptext</span><span class="p">(</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="s1">'p'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="p">),</span>
+                         <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'bottom'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">_style</span><span class="o">.</span><span class="n">ink</span><span class="p">(),</span> <span class="o">**</span><span class="n">tkw</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">transform</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.45</span> <span class="k">if</span> <span class="n">pvalues</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">lab0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span> <span class="n">ys</span> <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+            <span class="k">if</span> <span class="n">label_colors</span><span class="p">:</span>
+                <span class="n">_colored_ticklabels</span><span class="p">(</span> <span class="n">ax</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">label_colors</span><span class="p">)</span> <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tidy</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span> <span class="p">[]</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">tidy</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">):</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="n">side</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span> <span class="kc">False</span> <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'Q'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">Q</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">transform</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span> <span class="mi">0</span><span class="p">,</span> <span class="n">Q</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split_label</span><span class="p">(</span><span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Two group names of a comparison label such as "A0 - A1".'''</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span> <span class="n">label</span> <span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span> <span class="s1">' - '</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span> <span class="n">parts</span> <span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="s1">'color-split bars need comparison labels of the form "A0 - A1" (the output of "posthoc"). '</span>
+                          <span class="s1">'the given label is "</span><span class="si">%s</span><span class="s1">".'</span> <span class="o">%</span> <span class="n">label</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_group_colors</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">groups</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Dictionary mapping group names to colors.</span>
+<span class="sd">    '''</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">colors</span><span class="p">,</span> <span class="nb">dict</span> <span class="p">):</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span> <span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">colors</span> <span class="p">]</span>
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+            <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="s1">'"colors" has no entry for the group(s) </span><span class="si">%s</span><span class="s1">.'</span> <span class="o">%</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span> <span class="s1">'"</span><span class="si">%s</span><span class="s1">"'</span> <span class="o">%</span> <span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">missing</span> <span class="p">)</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">colors</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">colors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.prop_cycle'</span><span class="p">]</span><span class="o">.</span><span class="n">by_key</span><span class="p">()[</span><span class="s1">'color'</span><span class="p">]</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span> <span class="n">colors</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="n">g</span> <span class="p">:</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)]</span>  <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span> <span class="n">groups</span> <span class="p">)</span> <span class="p">}</span>
+
+
+<div class="viewcode-block" id="plot_cluster_bars_colorsplit">
+<a class="viewcode-back" href="../../../api/plot.html#spm1d.plot.plot_cluster_bars_colorsplit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_bars_colorsplit</span><span class="p">(</span><span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                                 <span class="n">color_order_by_effect_sign</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">csign</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pvalues</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                 <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">tidy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Plot post hoc clusters as horizontal bars split into compared group colors.</span>
+
+<span class="sd">    One row per pairwise comparison.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *spmi* --- post hoc list (``posthoc`` output) or list of inference</span>
+<span class="sd">      results with labels like ``"A0 - A1"``</span>
+<span class="sd">    - *ax* --- axes [default: matplotlib.pyplot.gca()]</span>
+<span class="sd">    - *colors* --- group colors as a dict (group name to color) or a sequence</span>
+<span class="sd">      (order of first label appearance) [default: matplotlib's color cycle]</span>
+<span class="sd">    - *height* --- bar height in row units (rows are one unit apart) [default:</span>
+<span class="sd">      0.5]</span>
+<span class="sd">    - *labels* --- y tick labels (one per row) [default: list labels]</span>
+<span class="sd">    - *color_order_by_effect_sign* --- if True (default), the group with the</span>
+<span class="sd">      larger mean is on top; otherwise the first-named group is on top</span>
+<span class="sd">    - *csign* --- short alias of *color_order_by_effect_sign*</span>
+<span class="sd">    - *pvalues* --- if True, write cluster p values above bars</span>
+<span class="sd">    - *fontsize* --- p value font size</span>
+<span class="sd">    - *tidy* --- if True (default), hide top, left and right spines and y tick</span>
+<span class="sd">      marks</span>
+<span class="sd">    - *kwargs* --- passed to ``matplotlib.axes.Axes.broken_barh``</span>
+
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - Axes</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Post hoc bars beneath a plot of the group means.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; from matplotlib import pyplot as plt</span>
+<span class="sd">        &gt;&gt;&gt; dataset   = jd.SpeedGRFcategoricalRM()</span>
+<span class="sd">        &gt;&gt;&gt; y, (A, S) = dataset.y, dataset.x.T</span>
+<span class="sd">        &gt;&gt;&gt; Fi        = spm1d.stats.anova1rm( y, A, S ).inference( 0.05 )</span>
+<span class="sd">        &gt;&gt;&gt; phi       = Fi.posthoc( correction='bonf' )</span>
+<span class="sd">        &gt;&gt;&gt; fig, (ax0, ax1) = plt.subplots( 2, 1, sharex=True, gridspec_kw=dict( height_ratios=[3, 1] ) )</span>
+<span class="sd">        &gt;&gt;&gt; for a, color in zip( (0, 1, 2), ('b', 'k', 'r') ):</span>
+<span class="sd">        ...     h = spm1d.plot.plot_mean_sd( y[A == a], ax=ax0, linecolor=color, facecolor=color )</span>
+<span class="sd">        &gt;&gt;&gt; ax = phi.plot_cluster_bars_colorsplit( ax=ax1, colors={'A0': 'b', 'A1': 'k', 'A2': 'r'} )</span>
+<span class="sd">        &gt;&gt;&gt; plt.show()</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+    <span class="n">ax</span>           <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span> <span class="k">if</span> <span class="p">(</span><span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="n">ax</span>
+    <span class="n">spms</span><span class="p">,</span> <span class="n">lab0</span>   <span class="o">=</span> <span class="n">_as_list</span><span class="p">(</span> <span class="n">spmi</span> <span class="p">)</span>
+    <span class="n">_check_inference</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">lab0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="s1">'color-split bars need a list of comparisons with labels (the output of "posthoc"), not a single result.'</span> <span class="p">)</span>
+    <span class="n">bysign</span>       <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span> <span class="n">color_order_by_effect_sign</span> <span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">csign</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">bool</span><span class="p">(</span> <span class="n">csign</span> <span class="p">)</span>
+    <span class="n">pairs</span>        <span class="o">=</span> <span class="p">[</span> <span class="n">_split_label</span><span class="p">(</span> <span class="n">lab</span> <span class="p">)</span>  <span class="k">for</span> <span class="n">lab</span> <span class="ow">in</span> <span class="n">lab0</span> <span class="p">]</span>
+    <span class="n">groups</span>       <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">g0</span><span class="p">,</span> <span class="n">g1</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="n">g0</span><span class="p">,</span> <span class="n">g1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+                <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">g</span> <span class="p">)</span>
+    <span class="n">gcolors</span>      <span class="o">=</span> <span class="n">_group_colors</span><span class="p">(</span> <span class="n">colors</span><span class="p">,</span> <span class="n">groups</span> <span class="p">)</span>
+    <span class="n">n</span>            <span class="o">=</span> <span class="nb">len</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="n">labels</span>       <span class="o">=</span> <span class="n">lab0</span> <span class="k">if</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+    <span class="n">ys</span>           <span class="o">=</span> <span class="p">[</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span>  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">]</span>          <span class="c1"># first row on top</span>
+    <span class="n">h</span>            <span class="o">=</span> <span class="mf">0.5</span> <span class="k">if</span> <span class="p">(</span><span class="n">height</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span> <span class="n">height</span> <span class="p">)</span>
+    <span class="n">sep</span>          <span class="o">=</span> <span class="n">_separator</span><span class="p">(</span> <span class="n">ax</span> <span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="p">(</span><span class="n">g0</span><span class="p">,</span> <span class="n">g1</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">spms</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">pairs</span> <span class="p">):</span>
+        <span class="k">for</span> <span class="n">cl</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span> <span class="n">s</span><span class="p">,</span> <span class="s1">'clusters'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span> <span class="ow">or</span> <span class="p">[]):</span>
+            <span class="n">top</span><span class="p">,</span> <span class="n">bot</span> <span class="o">=</span> <span class="p">(</span><span class="n">g1</span><span class="p">,</span> <span class="n">g0</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">bysign</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">cl</span><span class="p">,</span> <span class="s1">'sign'</span><span class="p">,</span> <span class="mi">1</span> <span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">g0</span><span class="p">,</span> <span class="n">g1</span><span class="p">)</span>
+            <span class="n">ekw</span>      <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">edgecolors</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">_SEPARATOR_LW</span> <span class="p">)</span>
+            <span class="n">ekw</span><span class="o">.</span><span class="n">update</span><span class="p">(</span> <span class="n">kwargs</span> <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">broken_barh</span><span class="p">(</span> <span class="n">cl</span><span class="o">.</span><span class="n">_bbars</span><span class="p">,</span> <span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">),</span> <span class="n">facecolors</span><span class="o">=</span><span class="n">gcolors</span><span class="p">[</span><span class="n">top</span><span class="p">],</span> <span class="o">**</span><span class="n">ekw</span> <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">broken_barh</span><span class="p">(</span> <span class="n">cl</span><span class="o">.</span><span class="n">_bbars</span><span class="p">,</span> <span class="p">(</span><span class="n">yy</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">),</span> <span class="n">facecolors</span><span class="o">=</span><span class="n">gcolors</span><span class="p">[</span><span class="n">bot</span><span class="p">],</span> <span class="o">**</span><span class="n">ekw</span> <span class="p">)</span>
+            <span class="k">if</span> <span class="n">pvalues</span><span class="p">:</span>
+                <span class="n">x0</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">_bbar</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span> <span class="n">x0</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">yy</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">_ptext</span><span class="p">(</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="s1">'p'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="p">),</span>
+                         <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'bottom'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">_style</span><span class="o">.</span><span class="n">ink</span><span class="p">()</span> <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.45</span> <span class="k">if</span> <span class="n">pvalues</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span> <span class="n">ys</span> <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+    <span class="n">_colored_ticklabels</span><span class="p">(</span> <span class="n">ax</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">gcolors</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">tidy</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="n">side</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span> <span class="kc">False</span> <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'Q'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">Q</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span> <span class="mi">0</span><span class="p">,</span> <span class="n">Q</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span></div>
+
+
+
+<div class="viewcode-block" id="plot_cluster_patches">
+<a class="viewcode-back" href="../../../api/plot.html#spm1d.plot.plot_cluster_patches">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_patches</span><span class="p">(</span><span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Plot suprathreshold clusters as vertical bands.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *spmi* --- inference SPM or list of inference SPMs (one color per</span>
+<span class="sd">      element)</span>
+<span class="sd">    - *ax* --- axes [default: matplotlib.pyplot.gca()]</span>
+<span class="sd">    - *color* --- one color for all bands or one color per result</span>
+<span class="sd">    - *alpha* --- band transparency</span>
+<span class="sd">    - *labels* --- legend labels (one per result) [default: list labels or</span>
+<span class="sd">      None]</span>
+<span class="sd">    - *zorder* --- plotting order (default 0: bands behind data)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - list of patches per result</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Suprathreshold clusters as vertical bands behind the data.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; from matplotlib import pyplot as plt</span>
+<span class="sd">        &gt;&gt;&gt; dataset = jd.PlantarArchAngle()</span>
+<span class="sd">        &gt;&gt;&gt; y, A    = dataset.y, dataset.x  # (20,101) array and (20,) array</span>
+<span class="sd">        &gt;&gt;&gt; y0, y1  = y[ A == 0 ], y[ A == 1 ]</span>
+<span class="sd">        &gt;&gt;&gt; spmi    = spm1d.stats.ttest_paired( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">        &gt;&gt;&gt; ax = plt.gca()</span>
+<span class="sd">        &gt;&gt;&gt; h0 = spm1d.plot.plot_mean_sd( y0, ax=ax )</span>
+<span class="sd">        &gt;&gt;&gt; h1 = spm1d.plot.plot_mean_sd( y1, ax=ax, linecolor='r', facecolor='r' )</span>
+<span class="sd">        &gt;&gt;&gt; patches = spm1d.plot.plot_cluster_patches( spmi, ax=ax )</span>
+<span class="sd">        &gt;&gt;&gt; plt.show()</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+    <span class="n">ax</span>           <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span> <span class="k">if</span> <span class="p">(</span><span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="n">ax</span>
+    <span class="n">spms</span><span class="p">,</span> <span class="n">lab0</span>   <span class="o">=</span> <span class="n">_as_list</span><span class="p">(</span> <span class="n">spmi</span> <span class="p">)</span>
+    <span class="n">_check_inference</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="n">n</span>            <span class="o">=</span> <span class="nb">len</span><span class="p">(</span> <span class="n">spms</span> <span class="p">)</span>
+    <span class="n">labels</span>       <span class="o">=</span> <span class="n">lab0</span> <span class="k">if</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span> <span class="n">labels</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">colors</span>   <span class="o">=</span> <span class="p">[</span> <span class="n">_style</span><span class="o">.</span><span class="n">gray</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span> <span class="p">]</span> <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span> <span class="s1">'C</span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="n">i</span>  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">colors</span>   <span class="o">=</span> <span class="n">_colors</span><span class="p">(</span> <span class="n">color</span><span class="p">,</span> <span class="n">n</span> <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">colors</span> <span class="k">as</span> <span class="n">mcolors</span>
+    <span class="n">sep</span> <span class="o">=</span> <span class="n">_separator</span><span class="p">(</span> <span class="n">ax</span> <span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span> <span class="nb">zip</span><span class="p">(</span><span class="n">spms</span><span class="p">,</span> <span class="n">colors</span><span class="p">)</span> <span class="p">):</span>
+        <span class="n">patches</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span> <span class="n">_all_segments</span><span class="p">(</span> <span class="n">s</span> <span class="p">)</span> <span class="p">):</span>
+            <span class="n">lab</span> <span class="o">=</span> <span class="p">(</span> <span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span> <span class="p">)</span>
+            <span class="c1">#  An opaque background-colored edge keeps adjacent bands apart.</span>
+            <span class="n">pkw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">mcolors</span><span class="o">.</span><span class="n">to_rgba</span><span class="p">(</span> <span class="n">c</span><span class="p">,</span> <span class="n">alpha</span> <span class="p">),</span> <span class="n">edgecolor</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">_SEPARATOR_LW</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="n">zorder</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">lab</span> <span class="p">)</span>
+            <span class="n">pkw</span><span class="o">.</span><span class="n">update</span><span class="p">(</span> <span class="n">kwargs</span> <span class="p">)</span>
+            <span class="n">patches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span> <span class="n">x0</span><span class="p">,</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">**</span><span class="n">pkw</span> <span class="p">)</span> <span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">patches</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="plot_cluster_barh">
+<a class="viewcode-back" href="../../../api/plot.html#spm1d.plot.plot_cluster_barh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_barh</span><span class="p">(</span><span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pvalues</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Attach a cluster bar strip to existing axes.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *spmi* --- inference SPM</span>
+<span class="sd">    - *ax* --- axes [default: matplotlib.pyplot.gca()]</span>
+<span class="sd">    - *loc* --- bar location: None (default), ``'below'`` or ``'above'``</span>
+<span class="sd">    - *color* --- bar color</span>
+<span class="sd">    - *pvalues* --- if True, write cluster p values on bars</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - bar axes if *loc* is ``'below'`` or ``'above'``, otherwise *None*</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Cluster bars attached below a plot of the data.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; from matplotlib import pyplot as plt</span>
+<span class="sd">        &gt;&gt;&gt; dataset = jd.PlantarArchAngle()</span>
+<span class="sd">        &gt;&gt;&gt; y, A    = dataset.y, dataset.x  # (20,101) array and (20,) array</span>
+<span class="sd">        &gt;&gt;&gt; y0, y1  = y[ A == 0 ], y[ A == 1 ]</span>
+<span class="sd">        &gt;&gt;&gt; spmi    = spm1d.stats.ttest_paired( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">        &gt;&gt;&gt; ax = plt.gca()</span>
+<span class="sd">        &gt;&gt;&gt; h0 = spm1d.plot.plot_mean_sd( y0, ax=ax )</span>
+<span class="sd">        &gt;&gt;&gt; h1 = spm1d.plot.plot_mean_sd( y1, ax=ax, linecolor='r', facecolor='r' )</span>
+<span class="sd">        &gt;&gt;&gt; axb = spm1d.plot.plot_cluster_barh( spmi, ax=ax, loc='below', pvalues=True )</span>
+<span class="sd">        &gt;&gt;&gt; plt.show()</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+
+<span class="sd">    '''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span> <span class="k">if</span> <span class="p">(</span><span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="n">ax</span>
+    <span class="k">if</span> <span class="n">loc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plot_cluster_bars</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">pvalues</span><span class="o">=</span><span class="n">pvalues</span><span class="p">,</span>
+                           <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xaxis_transform</span><span class="p">(),</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.025</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">loc</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'below'</span><span class="p">,</span> <span class="s1">'above'</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+        <span class="k">raise</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="s1">'loc must be None, "below" or "above"'</span> <span class="p">)</span>
+    <span class="n">bax</span> <span class="o">=</span> <span class="n">_exploded_axes</span><span class="p">(</span> <span class="n">ax</span><span class="p">,</span> <span class="n">loc</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="s1">'12%'</span> <span class="k">if</span> <span class="n">pvalues</span> <span class="k">else</span> <span class="s1">'7%'</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">plot_cluster_bars</span><span class="p">(</span> <span class="n">spmi</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">bax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">pvalues</span><span class="o">=</span><span class="n">pvalues</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">loc</span> <span class="o">==</span> <span class="s1">'above'</span><span class="p">:</span>
+        <span class="c1">#  The strip sits on the main axes' top edge and has no spine or ticks of its own.</span>
+        <span class="n">bax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">'bottom'</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span> <span class="kc">False</span> <span class="p">)</span>
+        <span class="n">bax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">bax</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_exploded_axes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s1">'7%'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Narrow axes above or below ``ax`` sharing its x axis.'''</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.axes_grid1</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_axes_locatable</span>
+    <span class="n">divider</span> <span class="o">=</span> <span class="n">make_axes_locatable</span><span class="p">(</span> <span class="n">ax</span> <span class="p">)</span>
+    <span class="n">side</span>    <span class="o">=</span> <span class="s1">'bottom'</span> <span class="k">if</span> <span class="p">(</span><span class="n">where</span> <span class="o">==</span> <span class="s1">'below'</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'top'</span>
+    <span class="n">bax</span>     <span class="o">=</span> <span class="n">divider</span><span class="o">.</span><span class="n">append_axes</span><span class="p">(</span> <span class="n">side</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="n">pad</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="n">ax</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">where</span> <span class="o">==</span> <span class="s1">'below'</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">labelbottom</span><span class="o">=</span><span class="kc">False</span> <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">bax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">labelbottom</span><span class="o">=</span><span class="kc">False</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">bax</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

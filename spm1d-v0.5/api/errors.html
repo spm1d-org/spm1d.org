@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Errors and warnings &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/errors';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Settings" href="settings.html" />
+    <link rel="prev" title="Classes" href="classes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html">Classes</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Errors and warnings</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warnings">Warnings</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="errors-and-warnings">
+<h1>Errors and warnings<a class="headerlink" href="#errors-and-warnings" title="Link to this heading">#</a></h1>
+<p>This page lists and briefly describes <strong>spm1d</strong> errors and warnings.</p>
+<br>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code></dt><dd><p>This is the base error class. It is raised directly for malformed input and for inconsistent input arguments. For example <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova1(y,</span> <span class="pre">A)</span></code> where <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">A</span></code> have different lengths. Other relevant input errors include contrast errors, keyword argument value errors, etc. The error message includes the problematic argument and the accepted form.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DZeroVarianceError</span></code></dt><dd><p>This error is raised if one or more nodes — inside the region of interest (ROI) being tested — have identical values for all observations (i.e., zero variance at one or more nodes). This error is raised only at the inference stage (not when the statistic is computed) so that the user can deliberately ignore zero-variance nodes through roi (e.g., <code class="docutils literal notranslate"><span class="pre">t.inference(0.05,</span> <span class="pre">roi=a)</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DInfiniteSmoothnessError</span></code></dt><dd><p>This error is raised if 1D data are constant across the domain (i.e., flat horizontal lines). In this case smoothness is infinite and the data are actually 0D (i.e., a 0D test conducted at each domain point would yield identical results). <strong>spm1d</strong>’s 1D probabilities converge to 0D probabilities as smoothness increases, but when smoothness is actually infinite then it cannot be numerically estimated and a 1D test becomes meaningless. Convert these data to 0D (e.g., <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">y[:,</span> <span class="pre">0]</span></code>) and re-run the analysis to obtain 0D results.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DSingleObservationError</span></code></dt><dd><p>This error is raised when just a single observation is submitted to an <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedure. Univariate inputs to these procedures are <code class="docutils literal notranslate"><span class="pre">(J,)</span></code> arrays for 0D data or <code class="docutils literal notranslate"><span class="pre">(J,Q)</span></code> arrays for 1D data. Multivariate inputs are <code class="docutils literal notranslate"><span class="pre">(J,I)</span></code> arrays for 0D data or <code class="docutils literal notranslate"><span class="pre">(J,Q,I)</span></code> arrays for 1D data. Here <code class="docutils literal notranslate"><span class="pre">J</span></code> is the number of observations, <code class="docutils literal notranslate"><span class="pre">Q</span></code> is the number of domain points and <code class="docutils literal notranslate"><span class="pre">I</span></code> is the number of vector components. In all cases <code class="docutils literal notranslate"><span class="pre">J</span></code> must be larger than 1. When <code class="docutils literal notranslate"><span class="pre">J</span></code> is 1 there is no variance and no statistical analysis can be conducted.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DTypeError</span></code></dt><dd><p>This error is raised when an argument has an incorrect type. For example, <code class="docutils literal notranslate"><span class="pre">t.inference(0.05)</span></code> is correct but <code class="docutils literal notranslate"><span class="pre">t.inference('0.05')</span></code> raises an error because the first argument <code class="docutils literal notranslate"><span class="pre">alpha</span></code> must be numeric. This error is a subclass of both <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code> and Python’s builtin <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DKeywordError</span></code></dt><dd><p>This error is raised if a user attempts to use a keyword that a procedure does not accept. For example: <code class="docutils literal notranslate"><span class="pre">spm1d.stats.ttest(y,</span> <span class="pre">foo=1)</span></code> raises an error because <code class="docutils literal notranslate"><span class="pre">foo</span></code> is not an accepted keyword argument. Note that the keywords that <strong>spm1d</strong>’s inference method accepts depend on <code class="docutils literal notranslate"><span class="pre">method</span></code>. For example <code class="docutils literal notranslate"><span class="pre">t.inference(0.05,</span> <span class="pre">method='perm',</span> <span class="pre">nperm=5000)</span></code> is fine but <code class="docutils literal notranslate"><span class="pre">t.inference(0.05,</span> <span class="pre">method='rft',</span> <span class="pre">nperm=5000)</span></code> raises an error because the <code class="docutils literal notranslate"><span class="pre">rft</span></code> method does not accept the <code class="docutils literal notranslate"><span class="pre">nperm</span></code> option. Similarly <code class="docutils literal notranslate"><span class="pre">spm1d.stats.manova1(</span> <span class="pre">y,</span> <span class="pre">A</span> <span class="pre">).inference(</span> <span class="pre">0.05</span> <span class="pre">).posthoc(</span> <span class="pre">correction='bonf'</span> <span class="pre">)</span></code> raises an error because multivariate <em>post hoc</em> analyses do not accept the <code class="docutils literal notranslate"><span class="pre">correction</span></code> keyword argument.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DPostHocError</span></code></dt><dd><p>This error is raised if <em>post hoc</em> analyses are attempted in an unsupported way. For example, <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova1(</span> <span class="pre">y,</span> <span class="pre">A</span> <span class="pre">).inference(</span> <span class="pre">0.05,</span> <span class="pre">method='perm'</span> <span class="pre">).posthoc()</span></code> raises an error because <em>post hoc</em> analyses follow RFT (1D) or parametric (0D) inference only. This error is also raised if <code class="docutils literal notranslate"><span class="pre">posthoc()</span></code> is called on a result whose null hypothesis was not rejected (i.e., when <code class="docutils literal notranslate"><span class="pre">h0reject</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>) because <em>post hoc</em> analyses are permitted only after a significant main test.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DNotImplementedError</span></code></dt><dd><p>This error is raised when a procedure or option is not provided in this version. For example, <code class="docutils literal notranslate"><span class="pre">spm1d.stats.glm(</span> <span class="pre">y,</span> <span class="pre">X,</span> <span class="pre">c</span> <span class="pre">).inference(</span> <span class="pre">0.05,</span> <span class="pre">method='perm'</span> <span class="pre">)</span></code> raises an error because permutation inference is not implemented for <code class="docutils literal notranslate"><span class="pre">glm</span></code>. Where an alternative route exists the message includes it. This error is a subclass of both <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code> and Python’s builtin <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DAttributeError</span></code></dt><dd><p>This error is raised when an attribute or method name does not exist on an <strong>spm1d</strong> object or module. For example, <code class="docutils literal notranslate"><span class="pre">spm1d.stats.ttest(</span> <span class="pre">y</span> <span class="pre">).inferance(</span> <span class="pre">0.05</span> <span class="pre">)</span></code> raises an error that suggests the closest existing name (<code class="docutils literal notranslate"><span class="pre">Did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">&quot;inference&quot;?</span></code>). This error is a subclass of both <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code> and Python’s builtin <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> and <code class="docutils literal notranslate"><span class="pre">getattr</span></code> with a default therefore keep working.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DKeyError</span></code></dt><dd><p>This error is raised when a label is not one of the labels an <strong>spm1d</strong> list holds. For example, <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova2(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B</span> <span class="pre">)['C']</span></code> raises an error because the design has no effect <code class="docutils literal notranslate"><span class="pre">C</span></code>. The message includes the labels that the list holds. This error is a subclass of both <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code> and Python’s builtin <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DFileError</span></code></dt><dd><p>This error is raised by <code class="docutils literal notranslate"><span class="pre">spm1d.io.load</span></code> when a file does not hold what an <strong>spm1d</strong> result file holds. Typical causes are a damaged or edited file and a file written by a different version.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DInternalError</span></code></dt><dd><p>This error is raised when one of <strong>spm1d</strong>’s internal consistency checks fails. It indicates a bug in <strong>spm1d</strong> rather than a problem with the input and should be <a class="reference internal" href="../support.html"><span class="std std-doc">reported</span></a> together with the call that raised it. This error is a subclass of both <code class="docutils literal notranslate"><span class="pre">SPM1DError</span></code> and Python’s builtin <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DRngError</span></code></dt><dd><p>This error is raised if an invalid argument is provided to an <code class="docutils literal notranslate"><span class="pre">spm1d.rng</span></code> data generator. Invalid arguments include factors with zero levels and correlation values outside their admissible range.</p>
+</dd>
+</dl>
+<br>
+</section>
+<section id="warnings">
+<h2>Warnings<a class="headerlink" href="#warnings" title="Link to this heading">#</a></h2>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DDeprecationWarning</span></code></dt><dd><p>This warning is raised for a v0.4 name or argument that v0.5 still accepts but a later version will remove. For example, the v0.4 keyword arguments <code class="docutils literal notranslate"><span class="pre">equal_var</span></code> and <code class="docutils literal notranslate"><span class="pre">two_tailed</span></code> have become <code class="docutils literal notranslate"><span class="pre">cov_model</span></code> and <code class="docutils literal notranslate"><span class="pre">dirn</span></code> in v0.5. This warning is shown once for each command that triggers it. See <a class="reference internal" href="../start_here/migration.html"><span class="std std-doc">Migrating from 0.4 to 0.5</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DUserWarning</span></code></dt><dd><p>This is the base class of warnings that are not deprecation-related. This class of warnings is raised for cases that are not errors but for which better practice exists. For example, running a one-way ANOVA with only two levels is equivalent to a t test. A warning therefore points the user to the standard t test route. A user warning is also raised when a user attempts to access point-level p-values for <code class="docutils literal notranslate"><span class="pre">p_point</span></code> when the inference method is <code class="docutils literal notranslate"><span class="pre">method='rft'</span></code>. These p-values are accurate only when p is small (&lt;0.2;  see <a class="reference internal" href="../theory/nonsignificant_results.html"><span class="std std-doc">Reporting p-values</span></a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DDimensionWarning</span></code></dt><dd><p>This warning is raised when a dependent variable input appears to be a single, smooth continuum rather than a sample of independently measured scalars.  A sorted sample of scalars can look like a rising continuum. That is why this is a warning and not an error. If the data really are 1D, they should be reshaped to <code class="docutils literal notranslate"><span class="pre">(J,</span> <span class="pre">Q)</span></code> before submitting to an <strong>spm1d</strong> procedure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DUncorrWarning</span></code></dt><dd><p>This warning is raised if <code class="docutils literal notranslate"><span class="pre">method='uncorr'</span></code> is selected for 1D inference. Uncorrected probability calculations are not valid for inferences regarding 1D data. These uncorrected probability values are provided as a baseline for comparison with the corrected methods. Their results must not be reported as the outcome of a domain-level test. <strong>Reporting uncorrected probabilities represents a serious misuse of spm1d</strong>. Unlike the other warnings it is raised on every call. Using uncorrected results without a warning therefore requires a deliberate decision to ignore this warning: <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(</span> <span class="pre">'ignore',</span> <span class="pre">category=SPM1DUncorrWarning</span> <span class="pre">)</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DNonSphericityWarning</span></code></dt><dd><p>This warning is raised if a repeated-measures covariance correction was applied with five or fewer subjects and an estimated epsilon above its lower bound. The corrected degrees of freedom come from the estimated covariance. With so few subjects the estimate is poor. This situation has known limitations that are described in <a class="reference internal" href="../theory/nonsphericity.html"><span class="std std-doc">Non-sphericity</span></a>. Pass <code class="docutils literal notranslate"><span class="pre">cov_model='iid'</span></code> to assume sphericity instead or interpret the result in the light of the documented limitations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPM1DDeveloperWarning</span></code></dt><dd><p>This warning is raised only by the v0.4 comparison tools of the test suite. The package’s own tests use those tools to check results against spm1d 0.4. No <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> call raises it.</p>
+</dd>
+</dl>
+<br>
+<br>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="classes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Classes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="settings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Settings</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warnings">Warnings</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

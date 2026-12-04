@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spm1d._results.spmi &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/spm1d/_results/spmi';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for spm1d._results.spmi</h1><div class="highlight"><pre>
+<span></span><span class="sd">'''</span>
+<span class="sd">Inference results: ``SPMi0D`` and ``SPMi1D``.</span>
+<span class="sd">'''</span>
+
+<span class="c1"># Copyright (C) 2026  Todd Pataky</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span> <span class="n">_base</span> <span class="kn">import</span><span class="w"> </span><span class="nn">_SPMi</span><span class="o">,</span><span class="w"> </span><span class="nn">_SPM0DBase</span><span class="o">,</span><span class="w"> </span><span class="nn">_SPM1DBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span> <span class="n">spm</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM0D</span><span class="o">,</span><span class="w"> </span><span class="nn">SPM1D</span>
+
+
+<div class="viewcode-block" id="SPMi0D">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi0D">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SPMi0D</span><span class="p">(</span><span class="n">_SPMi</span><span class="p">,</span> <span class="n">_SPM0DBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    SPM inference object.</span>
+
+<span class="sd">    **Inference attributes** (in addition to all ``SPM0D`` attributes except</span>
+<span class="sd">    ``inference``)</span>
+
+<span class="sd">    ``method``</span>
+<span class="sd">        inference method: ``'param'`` or ``'perm'``</span>
+<span class="sd">    ``isparametric``</span>
+<span class="sd">        ``True`` for parametric methods and ``False`` otherwise</span>
+<span class="sd">    ``alpha``</span>
+<span class="sd">        Type I error rate</span>
+<span class="sd">    ``dirn``</span>
+<span class="sd">        inference direction: ``0`` (two-tailed), ``1`` or ``-1`` (one-tailed)</span>
+<span class="sd">    ``zc``</span>
+<span class="sd">        critical threshold</span>
+<span class="sd">    ``h0reject``</span>
+<span class="sd">        ``True`` if ``z`` exceeds ``zc`` (in the tested direction)</span>
+<span class="sd">    ``p``</span>
+<span class="sd">        probability value</span>
+<span class="sd">    ``Z``</span>
+<span class="sd">        (**Permutation inference only**) permutation distribution of the test</span>
+<span class="sd">        statistic</span>
+<span class="sd">    '''</span>
+    
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_summ</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">util</span><span class="o">.</span><span class="n">_str</span> <span class="kn">import</span><span class="w"> </span><span class="nn">dflist2str</span><span class="o">,</span><span class="w"> </span><span class="nn">p2string</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s1">'{:&lt;</span><span class="si">%d</span><span class="s1">} z=</span><span class="si">{:&lt;8}</span><span class="s1"> df=</span><span class="si">{:&lt;15}</span><span class="s1">  p=</span><span class="si">{}</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name_s</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">_repr_teststat_short</span><span class="p">(),</span> <span class="n">dflist2str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">),</span> <span class="n">p2string</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">'</span><span class="si">%.5f</span><span class="s1">'</span><span class="p">))</span>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_from_h5group</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">stats</span><span class="o">.</span><span class="n">_args</span> <span class="kn">import</span><span class="w"> </span><span class="nn">InputArguments</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">prob</span><span class="o">.</span><span class="n">_results</span> <span class="kn">import</span><span class="w"> </span><span class="nn">_InferenceResults</span>
+        
+        
+        
+        <span class="n">spm</span>      <span class="o">=</span> <span class="n">SPM0D</span><span class="o">.</span><span class="n">_from_h5group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="n">iresults</span> <span class="o">=</span> <span class="n">_InferenceResults</span><span class="o">.</span><span class="n">from_h5group</span><span class="p">(</span> <span class="n">group</span><span class="p">[</span><span class="s1">'iresults'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">_iargs</span>   <span class="o">=</span> <span class="n">InputArguments</span><span class="o">.</span><span class="n">from_h5group</span><span class="p">(</span> <span class="n">group</span><span class="p">[</span><span class="s1">'_iargs'</span><span class="p">]</span> <span class="p">)</span>
+        
+        <span class="n">spmi</span>     <span class="o">=</span> <span class="n">spm</span><span class="o">.</span><span class="n">_as_spmi</span><span class="p">(</span><span class="n">iresults</span><span class="p">,</span> <span class="n">_iargs</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span>
+        
+
+
+        <span class="k">return</span> <span class="n">spmi</span>
+
+<div class="viewcode-block" id="SPMi0D.write_to_h5group">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi0D.write_to_h5group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write_to_h5group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">with_args</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Write to an open HDF5 group including inference results.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - *group* --- open ``h5py`` group</span>
+<span class="sd">        - *with_args* --- write input arguments if True (default False)</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - None (read with ``SPMi0D._from_h5group``)</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import h5py</span>
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; with h5py.File( 'ttest2.h5', 'w' ) as f:</span>
+<span class="sd">            ...     spmi.write_to_h5group( f.create_group( 'spmi' ) )</span>
+<span class="sd">        '''</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span> <span class="n">group</span><span class="p">,</span> <span class="n">with_args</span><span class="o">=</span><span class="n">with_args</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_iargs</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span> <span class="n">group</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s1">'_iargs'</span><span class="p">)</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span>  <span class="n">group</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s1">'iresults'</span><span class="p">)</span>  <span class="p">)</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'isinference'</span><span class="p">]</span>  <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'isparametric'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">isparametric</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SPMi1D">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SPMi1D</span><span class="p">(</span><span class="n">_SPMi</span><span class="p">,</span> <span class="n">_SPM1DBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    SPM inference object.</span>
+
+<span class="sd">    **Inference attributes** (in addition to all ``SPM1D`` attributes except</span>
+<span class="sd">    ``inference``)</span>
+
+<span class="sd">    ``method``</span>
+<span class="sd">        inference method: ``'rft'``, ``'perm'``, ``'fdr'``, ``'bonf'`` or</span>
+<span class="sd">        ``'uncorr'``</span>
+<span class="sd">    ``isparametric``</span>
+<span class="sd">        ``True`` for parametric methods and ``False`` otherwise</span>
+<span class="sd">    ``alpha``</span>
+<span class="sd">        Type I error rate</span>
+<span class="sd">    ``dirn``</span>
+<span class="sd">        inference direction: ``0`` (two-tailed), ``1`` or ``-1`` (one-tailed)</span>
+<span class="sd">    ``zc``</span>
+<span class="sd">        critical threshold</span>
+<span class="sd">    ``zmax``</span>
+<span class="sd">        test statistic continuum maximum in the tested direction</span>
+<span class="sd">    ``h0reject``</span>
+<span class="sd">        ``True`` if ``zmax`` exceeds ``zc``</span>
+<span class="sd">    ``p_zmax``</span>
+<span class="sd">        continuum-level probability</span>
+<span class="sd">    ``p_set``</span>
+<span class="sd">        (**Random field theory only**) set-level probability</span>
+<span class="sd">    ``p_cluster``</span>
+<span class="sd">        cluster-level probabilities if present, otherwise ``None``</span>
+<span class="sd">    ``p_point``</span>
+<span class="sd">        point-level probabilities</span>
+<span class="sd">    ``clusters``</span>
+<span class="sd">        list of suprathreshold clusters</span>
+<span class="sd">    ``nclusters``</span>
+<span class="sd">        number of suprathreshold clusters</span>
+<span class="sd">    ``Z``</span>
+<span class="sd">        (**Permutation inference only**) permutation distribution of the test</span>
+<span class="sd">        statistic</span>
+<span class="sd">    ``Z2``</span>
+<span class="sd">        (**Permutation inference only**) permutation distribution of the</span>
+<span class="sd">        cluster metric</span>
+<span class="sd">    '''</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_summ</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">util</span><span class="o">.</span><span class="n">_str</span> <span class="kn">import</span><span class="w"> </span><span class="nn">dflist2str</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s1">'{:&lt;</span><span class="si">%d</span><span class="s1">} z=</span><span class="si">{:&lt;18}</span><span class="s1"> df=</span><span class="si">{:&lt;16}</span><span class="s1"> h0reject=</span><span class="si">{}</span><span class="se">\n</span><span class="s1">'</span> <span class="o">%</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name_s</span><span class="p">,</span>  <span class="bp">self</span><span class="o">.</span><span class="n">_repr_teststat_short</span><span class="p">(),</span> <span class="n">dflist2str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">h0reject</span><span class="p">)</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        List of suprathreshold</span>
+<span class="sd">        :class:`~spm1d.geom._clusters.cluster.ClusterWithInference` objects in</span>
+<span class="sd">        domain order (see :ref:`Clusters &lt;api-classes-clusters&gt;`).</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">clusters</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_from_h5group</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">stats</span><span class="o">.</span><span class="n">_args</span> <span class="kn">import</span><span class="w"> </span><span class="nn">InputArguments</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">prob</span><span class="o">.</span><span class="n">_results</span> <span class="kn">import</span><span class="w"> </span><span class="nn">_InferenceResults</span>
+        <span class="n">spm</span>      <span class="o">=</span> <span class="n">SPM1D</span><span class="o">.</span><span class="n">_from_h5group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="n">iresults</span> <span class="o">=</span> <span class="n">_InferenceResults</span><span class="o">.</span><span class="n">from_h5group</span><span class="p">(</span> <span class="n">group</span><span class="p">[</span><span class="s1">'iresults'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">_iargs</span>   <span class="o">=</span> <span class="n">InputArguments</span><span class="o">.</span><span class="n">from_h5group</span><span class="p">(</span> <span class="n">group</span><span class="p">[</span><span class="s1">'_iargs'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">spmi</span>     <span class="o">=</span> <span class="n">spm</span><span class="o">.</span><span class="n">_as_spmi</span><span class="p">(</span><span class="n">iresults</span><span class="p">,</span> <span class="n">_iargs</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1">#  Smoothness over the search region when there was one.</span>
+        <span class="n">roi</span>      <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span> <span class="n">spm</span><span class="p">,</span> <span class="s1">'roi'</span><span class="p">,</span> <span class="kc">None</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">spmi</span><span class="o">.</span><span class="n">_sm</span> <span class="o">=</span> <span class="n">spm</span><span class="o">.</span><span class="n">_sm</span><span class="o">.</span><span class="n">as_roi</span><span class="p">(</span> <span class="n">roi</span> <span class="p">)</span>
+            <span class="c1">#  The file holds plain arrays, so the region's mask is restored.</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">roi</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span> <span class="p">)</span> <span class="p">)</span>
+            <span class="n">spmi</span><span class="o">.</span><span class="n">_teststat</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span> <span class="n">spmi</span><span class="o">.</span><span class="n">z</span> <span class="p">),</span> <span class="n">mask</span> <span class="p">)</span>
+            <span class="n">spmi</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span> <span class="n">spmi</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">z</span> <span class="p">),</span> <span class="n">mask</span> <span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span> <span class="n">spmi</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_point</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="p">):</span>
+                <span class="n">spmi</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_point</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span> <span class="n">spmi</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_point</span> <span class="p">),</span> <span class="n">mask</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">spmi</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nclusters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''Number of suprathreshold clusters.'''</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">clusters</span> <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">p</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Deprecated name of ``p_cluster``.</span>
+<span class="sd">        '''</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DDeprecationWarning</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">_settings</span> <span class="kn">import</span><span class="w"> </span><span class="nn">_user_stacklevel</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Use of "p" is deprecated. Use "p_cluster" to avoid this warning.'</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span> <span class="n">msg</span> <span class="p">,</span> <span class="n">SPM1DDeprecationWarning</span> <span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">_user_stacklevel</span><span class="p">()</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">p_cluster</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">p_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Cluster-level p values in ``clusters`` order.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_cluster</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">p_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        (**RFT inference only**) Set-level p value.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_set</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">p_zmax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Field maximum (``zmax``) p value.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_zmax</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">p_point</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Point-level p values.</span>
+
+<span class="sd">        RFT point-level p values are accurate only for small p values (see the</span>
+<span class="sd">        "Reporting p values" theory page).</span>
+<span class="sd">        '''</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">p_point</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s1">'rft'</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">p</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">rft1d</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DUserWarning</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">_settings</span> <span class="kn">import</span><span class="w"> </span><span class="nn">settings</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">prob</span><span class="o">.</span><span class="n">_general</span> <span class="kn">import</span><span class="w"> </span><span class="nn">p_corrected_dirn</span><span class="o">,</span><span class="w"> </span><span class="nn">z_corrected_dirn</span><span class="o">,</span><span class="w"> </span><span class="nn">p_point_in_region</span>
+        <span class="n">settings</span><span class="o">.</span><span class="n">_warn_once</span><span class="p">(</span>
+            <span class="s1">'Random field theory point-level p-values (p_point) are accurate only when small '</span>
+            <span class="s1">'(p &lt; 0.2), approximately accurate when moderate (p &lt; 0.5) but increasingly '</span>
+            <span class="s1">'approximate for large p-values (p &gt; 0.5). You may validly use p-values for '</span>
+            <span class="s1">'reporting, but please be cautious about how large p-values are interpreted, and '</span>
+            <span class="s1">'please never use p-values as likelihoods in further analyses. See the '</span>
+            <span class="s1">'"Reporting p values" documentation page for more details.'</span><span class="p">,</span>
+            <span class="n">SPM1DUserWarning</span> <span class="p">)</span>
+        <span class="n">z</span>        <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span> <span class="bp">self</span><span class="p">,</span> <span class="s1">'_isnormality'</span><span class="p">,</span> <span class="kc">False</span> <span class="p">):</span>
+            <span class="c1">#  the K2 field has its own EC density (see stats._diag.ec)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">stats</span><span class="o">.</span><span class="n">_diag</span><span class="o">.</span><span class="n">ec</span> <span class="kn">import</span><span class="w"> </span><span class="nn">sf</span>
+            <span class="n">p</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span> <span class="p">[</span> <span class="n">sf</span><span class="p">(</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">J</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">resels</span> <span class="p">)</span>  <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="p">)</span> <span class="p">]</span> <span class="p">)</span>
+            <span class="k">return</span> <span class="n">p_point_in_region</span><span class="p">(</span> <span class="n">p</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span> <span class="p">),</span> <span class="n">z</span> <span class="p">)</span>
+        <span class="n">nNodes</span>   <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">z</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">is_masked</span><span class="p">(</span> <span class="n">z</span> <span class="p">)</span> <span class="k">else</span> <span class="n">z</span><span class="o">.</span><span class="n">size</span>
+        <span class="n">withBonf</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iargs</span><span class="o">.</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span> <span class="s1">'withBonf'</span><span class="p">,</span> <span class="kc">True</span> <span class="p">)</span> <span class="p">)</span>
+        <span class="n">calc</span>     <span class="o">=</span> <span class="n">rft1d</span><span class="o">.</span><span class="n">prob</span><span class="o">.</span><span class="n">RFTCalculatorResels</span><span class="p">(</span> <span class="n">STAT</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STAT</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="p">,</span> <span class="n">resels</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resels</span><span class="p">,</span>
+                                                   <span class="n">withBonf</span><span class="o">=</span><span class="n">withBonf</span><span class="p">,</span> <span class="n">nNodes</span><span class="o">=</span><span class="n">nNodes</span> <span class="p">)</span>
+        <span class="n">dirn</span>     <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dirn</span> <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">STAT</span> <span class="o">==</span> <span class="s1">'T'</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="n">_z</span>       <span class="o">=</span> <span class="n">z_corrected_dirn</span><span class="p">(</span> <span class="n">z</span><span class="p">,</span> <span class="n">dirn</span> <span class="p">)</span>
+        <span class="n">p</span>        <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">calc</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getdata</span><span class="p">(</span><span class="n">_z</span><span class="p">)</span> <span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span> <span class="p">)</span>
+        <span class="n">p</span>        <span class="o">=</span> <span class="n">p_corrected_dirn</span><span class="p">(</span> <span class="n">p</span><span class="p">,</span> <span class="n">dirn</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">p_point_in_region</span><span class="p">(</span> <span class="n">p</span><span class="p">,</span> <span class="n">z</span> <span class="p">)</span>
+
+<div class="viewcode-block" id="SPMi1D.plot">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Plot the statistic, critical threshold and clusters (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_spmi`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_spmi`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Return value of :func:`spm1d.plot.plot_spmi`</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_spmi</span>
+        <span class="k">return</span> <span class="n">plot_spmi</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.plot_barh">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot_barh">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_barh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Attach a cluster bar strip to an axes (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_cluster_barh`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_cluster_barh`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Return value of :func:`spm1d.plot.plot_cluster_barh`</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot_barh()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_cluster_barh</span>
+        <span class="k">return</span> <span class="n">plot_cluster_barh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.plot_cluster_bars">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot_cluster_bars">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_bars</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Plot clusters as bars (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_cluster_bars`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_cluster_bars`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Axes</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; ax   = spmi.plot_cluster_bars()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_cluster_bars</span>
+        <span class="k">return</span> <span class="n">plot_cluster_bars</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.plot_cluster_patches">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot_cluster_patches">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_cluster_patches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Plot clusters as vertical bands (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_cluster_patches`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_cluster_patches`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Return value of :func:`spm1d.plot.plot_cluster_patches`</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot_cluster_patches()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_cluster_patches</span>
+        <span class="k">return</span> <span class="n">plot_cluster_patches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.plot_p_values">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot_p_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_p_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Write cluster p values (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_spmi_p_values`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_spmi_p_values`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Return value of :func:`spm1d.plot.plot_spmi_p_values`</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot()</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot_p_values()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_spmi_p_values</span>
+        <span class="k">return</span> <span class="n">plot_spmi_p_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.plot_threshold_label">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.plot_threshold_label">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_threshold_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Write the critical threshold and alpha beside the threshold line (see</span>
+<span class="sd">        :func:`spm1d.plot.plot_spmi_threshold_label`).</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - Keyword arguments of :func:`spm1d.plot.plot_spmi_threshold_label`</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - Return value of :func:`spm1d.plot.plot_spmi_threshold_label`</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot()</span>
+<span class="sd">            &gt;&gt;&gt; h = spmi.plot_threshold_label()</span>
+<span class="sd">        '''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">plot</span> <span class="kn">import</span><span class="w"> </span><span class="nn">plot_spmi_threshold_label</span>
+        <span class="k">return</span> <span class="n">plot_spmi_threshold_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwdargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SPMi1D.write_to_h5group">
+<a class="viewcode-back" href="../../../api/classes.html#spm1d._results.spmi.SPMi1D.write_to_h5group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write_to_h5group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">with_args</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Write to an open HDF5 group including inference results.</span>
+
+<span class="sd">        :Parameters:</span>
+
+<span class="sd">        - *group* --- open ``h5py`` group</span>
+<span class="sd">        - *with_args* --- write input arguments if True (default False)</span>
+
+<span class="sd">        :Returns:</span>
+
+<span class="sd">        - None (read with ``SPMi1D._from_h5group``)</span>
+
+<span class="sd">        :Example:</span>
+
+<span class="sd">            &gt;&gt;&gt; import h5py</span>
+<span class="sd">            &gt;&gt;&gt; import spm1d</span>
+<span class="sd">            &gt;&gt;&gt; y0, y1 = spm1d.rng.ttest2( nsubj=8, Q=101, fwhm=20, seed=0 )</span>
+<span class="sd">            &gt;&gt;&gt; spmi = spm1d.stats.ttest2( y0, y1 ).inference( 0.05 )</span>
+<span class="sd">            &gt;&gt;&gt; with h5py.File( 'ttest2.h5', 'w' ) as f:</span>
+<span class="sd">            ...     spmi.write_to_h5group( f.create_group( 'spmi' ) )</span>
+<span class="sd">        '''</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">with_args</span><span class="o">=</span><span class="n">with_args</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_iargs</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span> <span class="n">group</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s1">'_iargs'</span><span class="p">)</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">write_to_h5group</span><span class="p">(</span>  <span class="n">group</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="s1">'iresults'</span><span class="p">)</span>  <span class="p">)</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'isinference'</span><span class="p">]</span>  <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">group</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'isparametric'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">isparametric</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">zmax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Field extreme in the tested direction.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_iresults</span><span class="o">.</span><span class="n">zmax</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

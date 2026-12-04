@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Formulas &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/formulas';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="spm1d.stats.c" href="spm1d_stats_c.html" />
+    <link rel="prev" title="Multivariate procedures" href="multivariate.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Formulas</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#terms">Terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">Outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeated-measures">Repeated measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#t-tests-and-regression">t tests and regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anova">ANOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ancova">ANCOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multivariate-procedures">Multivariate procedures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#function">Function</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d.stats.formula"><code class="docutils literal notranslate"><span class="pre">formula()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related">Related</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="formulas">
+<h1>Formulas<a class="headerlink" href="#formulas" title="Link to this heading">#</a></h1>
+<p>Every design in <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> can be specified with an R-style model formula through <code class="docutils literal notranslate"><span class="pre">spm1d.stats.formula</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">SUBJ</span><span class="o">=</span><span class="n">SUBJ</span> <span class="p">)</span>
+<span class="n">FF</span>   <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A * B'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s1">'SUBJ'</span> <span class="p">)</span>
+</pre></div>
+</div>
+<p>In addition to covering the <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedures, formulas can be used to specify several other designs (e.g., two-way ANOVA without an interaction term or ANCOVA with several covariates).</p>
+<section id="variables">
+<h2>Variables<a class="headerlink" href="#variables" title="Link to this heading">#</a></h2>
+<p>Each variable in <code class="docutils literal notranslate"><span class="pre">data</span></code> is an array with one entry per observation. The dependent variable <code class="docutils literal notranslate"><span class="pre">y</span></code> has one row per observation with shape <code class="docutils literal notranslate"><span class="pre">(J,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(J,Q)</span></code> for univariate data and <code class="docutils literal notranslate"><span class="pre">(J,I)</span></code> or <code class="docutils literal notranslate"><span class="pre">(J,Q,I)</span></code> for multivariate data. How a variable enters the model depends on its values:</p>
+<ul class="simple">
+<li><p><strong>integer, boolean or string values</strong> are interpreted as a <strong>factor</strong> (one level per distinct value)</p></li>
+<li><p><strong>float values</strong> are interpreted as a <strong>covariate</strong> (a continuous regressor)</p></li>
+</ul>
+<p>An integer-valued covariate (e.g., a count or a score) must therefore be converted to floats with <code class="docutils literal notranslate"><span class="pre">x.astype(float)</span></code>. Otherwise it is interpreted as a factor with one level per distinct value.</p>
+</section>
+<section id="terms">
+<h2>Terms<a class="headerlink" href="#terms" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>operator</p></th>
+<th class="head"><p>meaning</p></th>
+<th class="head"><p>example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">+</span></code></p></td>
+<td><p>add a term</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">B'</span></code> main effects of A and B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
+<td><p>main effects and their interaction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code> A, B and A×B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:</span></code></p></td>
+<td><p>interaction only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">A:B'</span></code> (same as <code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>nesting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">/</span> <span class="pre">B'</span></code> B nested within A</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="outputs">
+<h2>Outputs<a class="headerlink" href="#outputs" title="Link to this heading">#</a></h2>
+<p>When the formula corresponds to an <code class="docutils literal notranslate"><span class="pre">spm1d.stats</span></code> procedure that output is identical. Any other formula specifies a general fixed-effects design. The result is a list with one F test per term adjusted for all other terms. For example, <code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">x1</span> <span class="pre">+</span> <span class="pre">x2'</span></code> yields tests of A, x1 and x2, and <code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">b'</span></code> yields tests of A, b and the A×b interaction (i.e., different slopes for each level of A). These general designs are available only for independent observations; arbitrary within-subject models via the <code class="docutils literal notranslate"><span class="pre">subject</span></code> keyword argument cannot be specified in <strong>spm1d</strong> 0.5.</p>
+</section>
+<section id="repeated-measures">
+<h2>Repeated measures<a class="headerlink" href="#repeated-measures" title="Link to this heading">#</a></h2>
+<p>Repeated-measures factors are identified with the <code class="docutils literal notranslate"><span class="pre">subject</span></code> keyword argument. A factor is regarded as a within-subject factor when the same subjects appear at more than one of its levels. Whether a formula describes a between-subject, mixed or fully repeated-measures design therefore depends only on how the subjects are distributed over the factor levels.</p>
+<p>For example, in the following code snippet the formula corresponds to <code class="docutils literal notranslate"><span class="pre">spm1d.stats.anova2rm</span></code> if subjects appear at all levels of A and B, or as <code class="docutils literal notranslate"><span class="pre">anova2onerm</span></code> if each subject appears at one level of A.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">SUBJ</span><span class="o">=</span><span class="n">SUBJ</span> <span class="p">)</span>
+<span class="n">FF</span>   <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A * B'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s1">'SUBJ'</span> <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="t-tests-and-regression">
+<h2>t tests and regression<a class="headerlink" href="#t-tests-and-regression" title="Link to this heading">#</a></h2>
+<p>There are no formulas specifically for t tests. A formula with a two-level factor specifies a one-way ANOVA whose F statistic is the square of the t statistic. One-tailed t tests therefore have no formula equivalent.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>procedure</p></th>
+<th class="head"><p>formula</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">subject=</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ttest(</span> <span class="pre">y</span> <span class="pre">)</span></code></p></td>
+<td><p>—</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ttest2(</span> <span class="pre">y1,</span> <span class="pre">y0</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A'</span></code> (two-level A)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ttest_paired(</span> <span class="pre">y1,</span> <span class="pre">y0</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A'</span></code> (two-level A)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'SUBJ'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regress(</span> <span class="pre">y,</span> <span class="pre">x</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">x'</span></code> (float-valued x)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+<p>Below is an example two-sample t test and its corresponding formula:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spm1d</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jikudata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jd</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">SimulatedTwoLocalMax</span><span class="p">()</span>           <span class="c1"># 1D two-sample dataset</span>
+<span class="n">y</span><span class="p">,</span> <span class="n">A</span>    <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">x</span>                <span class="c1"># (12,101) responses, (12,) group labels (0 or 1)</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest2</span><span class="p">(</span> <span class="n">y</span><span class="p">[</span><span class="n">A</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">A</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span> <span class="p">)</span>
+<span class="n">F</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span> <span class="p">)</span> <span class="p">)</span>   <span class="c1"># SPM1DUserWarning (below)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">F</span><span class="o">.</span><span class="n">fn_name</span> <span class="p">)</span>                            <span class="c1"># formula</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span> <span class="n">t</span><span class="o">.</span><span class="n">z</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">z</span> <span class="p">)</span> <span class="p">)</span>           <span class="c1"># True:  F = t² at every node</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">t</span><span class="o">.</span><span class="n">df</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">df</span> <span class="p">)</span>                           <span class="c1"># identical degrees of freedom</span>
+</pre></div>
+</div>
+<div class="spm1d-warning highlight-text notranslate"><div class="highlight"><pre><span></span>SPM1DUserWarning: A one-way ANOVA with two levels is equivalent to a two-sample t test (ttest2) under the same assumptions. The F statistic is equal to the square of the t statistic. The simpler test (spm1d.stats.ttest2) is recommended.
+</pre></div>
+</div>
+</section>
+<section id="anova">
+<h2>ANOVA<a class="headerlink" href="#anova" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>procedure</p></th>
+<th class="head"><p>formula</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">subject=</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">anova1(</span> <span class="pre">y,</span> <span class="pre">A</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A'</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">anova1rm(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">SUBJ</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'SUBJ'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">anova2(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">anova2rm(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">SUBJ</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'SUBJ'</span></code> (A and B within)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">anova2onerm(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">SUBJ</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'SUBJ'</span></code> (B within)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">anova2nested(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">/</span> <span class="pre">B'</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">anova3(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C</span> <span class="pre">)</span></code> and its repeated-measures variants</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C'</span></code></p></td>
+<td><p>as above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">anova3nested(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">/</span> <span class="pre">B</span> <span class="pre">/</span> <span class="pre">C'</span></code></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+<p>Below is an example mixed design along with its corresponding formula:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span>    <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">SPM1D_ANOVA2ONERM_2x3</span><span class="p">()</span>       <span class="c1"># 1D two-way ANOVA, repeated measures on factor B</span>
+<span class="n">y</span>          <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">y</span>                        <span class="c1"># (54,101)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">SUBJ</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">T</span>                      <span class="c1"># (54,) each</span>
+
+<span class="n">FF</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">anova2onerm</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">SUBJ</span> <span class="p">)</span>
+<span class="n">FF2</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A * B'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">SUBJ</span><span class="o">=</span><span class="n">SUBJ</span> <span class="p">),</span> <span class="n">subject</span><span class="o">=</span><span class="s1">'SUBJ'</span> <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">FF2</span><span class="o">.</span><span class="n">fn_name</span> <span class="p">)</span>                                                <span class="c1"># formula</span>
+<span class="nb">print</span><span class="p">(</span> <span class="p">[</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">FF2</span> <span class="p">]</span> <span class="p">)</span>                                    <span class="c1"># ['Main A', 'Main B', 'Interaction A:B']</span>
+<span class="nb">print</span><span class="p">(</span> <span class="nb">all</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span> <span class="n">f</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">z</span> <span class="p">)</span>  <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">FF</span><span class="p">,</span> <span class="n">FF2</span> <span class="p">)</span> <span class="p">)</span> <span class="p">)</span>   <span class="c1"># True</span>
+</pre></div>
+</div>
+</section>
+<section id="ancova">
+<h2>ANCOVA<a class="headerlink" href="#ancova" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>model</p></th>
+<th class="head"><p>formula</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ancova(</span> <span class="pre">y,</span> <span class="pre">A,</span> <span class="pre">x</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">x'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>several covariates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">x1</span> <span class="pre">+</span> <span class="pre">x2'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>several factors and a covariate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">x'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>different slopes for each level of A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">x'</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+<p><code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">x'</span></code> is the formula version of ANCOVA and, like <code class="docutils literal notranslate"><span class="pre">spm1d.stats.ancova</span></code>, tests the group effect only. All other formulas are general fixed-effects designs that test every term and therefore also yield a test of each covariate.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">DatariumAnxiety</span><span class="p">()</span>                <span class="c1"># 0D one-way ANCOVA</span>
+<span class="n">y</span>       <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">y</span>                           <span class="c1"># (45,)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">x</span>    <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">T</span>                         <span class="c1"># group labels and the covariate, both float-valued</span>
+
+<span class="n">F</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">ancova</span><span class="p">(</span> <span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">x</span> <span class="p">)</span>
+<span class="n">F2</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A + x'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span> <span class="p">)</span> <span class="p">)</span>   <span class="c1"># A as integers:  a factor;  x stays float:  a covariate</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">F2</span><span class="o">.</span><span class="n">fn_name</span> <span class="p">)</span>                           <span class="c1"># formula</span>
+<span class="nb">print</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span> <span class="n">F</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">F2</span><span class="o">.</span><span class="n">z</span> <span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">df</span> <span class="o">==</span> <span class="n">F2</span><span class="o">.</span><span class="n">df</span> <span class="p">)</span>   <span class="c1"># True True</span>
+</pre></div>
+</div>
+</section>
+<section id="multivariate-procedures">
+<h2>Multivariate procedures<a class="headerlink" href="#multivariate-procedures" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">spm1d.stats.formula</span></code> function conducts multivariate analysis when the dependent variable is multivariate, with array shapes of <code class="docutils literal notranslate"><span class="pre">(J,I)</span></code> or <code class="docutils literal notranslate"><span class="pre">(J,Q,I)</span></code> for 0D and 1D data, respectively, where <code class="docutils literal notranslate"><span class="pre">I</span></code> is the number of vector components. For 0D data <code class="docutils literal notranslate"><span class="pre">multivariate=True</span></code> must also be used to distinguish the dependent variable shape from the univariate 1D shape <code class="docutils literal notranslate"><span class="pre">(J,Q)</span></code>.</p>
+<p>Every term is tested with Wilks’ Λ adjusted for the other terms and is reported as Rao’s F. Multivariate formulas are available only for independent observations; thus one-sample and paired Hotelling’s tests have no formula equivalents. A multivariate formula with more than one term returns a list with one entry per term. A one-term formula returns a single object.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>procedure</p></th>
+<th class="head"><p>formula</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hotellings(</span> <span class="pre">Y</span> <span class="pre">)</span></code>, <code class="docutils literal notranslate"><span class="pre">hotellings_paired(</span> <span class="pre">YA,</span> <span class="pre">YB</span> <span class="pre">)</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hotellings2(</span> <span class="pre">YA,</span> <span class="pre">YB</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">A'</span></code> (two-level A)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">manova1(</span> <span class="pre">Y,</span> <span class="pre">A</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">A'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">manova2(</span> <span class="pre">Y,</span> <span class="pre">A,</span> <span class="pre">B</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">manova3(</span> <span class="pre">Y,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mancova(</span> <span class="pre">Y,</span> <span class="pre">A,</span> <span class="pre">x</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">+</span> <span class="pre">x'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cca(</span> <span class="pre">Y,</span> <span class="pre">x</span> <span class="pre">)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Y</span> <span class="pre">~</span> <span class="pre">x'</span></code> (float-valued x)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span> <span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">spm1d</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">SPM1DDimensionWarning</span> <span class="p">)</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">MASS_CrabsTwoWay</span><span class="p">()</span>               <span class="c1"># 0D two-way MANOVA, five responses</span>
+<span class="n">Y</span>       <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">y</span>                           <span class="c1"># (200,5)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span>    <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">T</span>                         <span class="c1"># (200,) each</span>
+
+<span class="n">FF</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">manova2</span><span class="p">(</span> <span class="n">Y</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="p">)</span>
+<span class="n">FF2</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'Y ~ A * B'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">Y</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span> <span class="p">),</span> <span class="n">multivariate</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>   <span class="c1"># 0D:  multivariate=True</span>
+<span class="nb">print</span><span class="p">(</span> <span class="nb">all</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span> <span class="n">f</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">z</span> <span class="p">)</span>  <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span> <span class="n">FF</span><span class="p">,</span> <span class="n">FF2</span> <span class="p">)</span> <span class="p">)</span> <span class="p">)</span>   <span class="c1"># True:  the same Rao's F for A, B and AB</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d0</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">Y</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="o">=</span><span class="n">B</span> <span class="p">)</span>
+<span class="n">d1</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">Y</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">A</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span> <span class="p">)</span>
+<span class="n">FF</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'Y ~ A * B'</span><span class="p">,</span> <span class="n">d0</span> <span class="p">)</span>                     <span class="c1"># 1D:  Y is (J,Q,I);  same as manova2( Y, A, B )</span>
+<span class="n">FF</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'Y ~ A + x'</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">multivariate</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>  <span class="c1"># 0D:  Y is (J,I);  same as mancova( Y, A, x )</span>
+</pre></div>
+</div>
+</section>
+<section id="function">
+<h2>Function<a class="headerlink" href="#function" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="spm1d.stats.formula">
+<span class="sig-name descname"><span class="pre">formula</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formula</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cov_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="deprecated-arg"><span class="n"><span class="pre">roi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multivariate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/spm1d/stats/_glm/ui.html#formula"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#spm1d.stats.formula" title="Link to this definition">#</a></dt>
+<dd><p>Formula-based model specification.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">spm</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A * B + x'</span><span class="p">,</span> <span class="n">data</span> <span class="p">)</span>
+<span class="n">FF</span>  <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ A * B'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s1">'SUBJ'</span> <span class="p">)</span>
+</pre></div>
+</div>
+<p>The response (left of <code class="docutils literal notranslate"><span class="pre">~</span></code>) must be a variable in <code class="docutils literal notranslate"><span class="pre">data</span></code> (dict).
+Integer-, boolean- and string-valued variables are factors. Float-valued
+variables are covariates. <code class="docutils literal notranslate"><span class="pre">C(name)</span></code> forces a factor. Integer-valued
+covariates must be converted using x.astype(float).</p>
+<p>Formulas describing named designs build those designs with factors named
+after the formula variables (e.g., <code class="docutils literal notranslate"><span class="pre">Main</span> <span class="pre">supp</span></code>, <code class="docutils literal notranslate"><span class="pre">Interaction</span>
+<span class="pre">supp:dose</span></code>, <code class="docutils literal notranslate"><span class="pre">supp0</span> <span class="pre">-</span> <span class="pre">supp1</span></code>). Other formulas fit fixed effects on
+independent observations with one adjusted F test per term. See
+<a class="reference internal" href="#"><span class="doc">Formulas</span></a>.</p>
+<p>Single-term formulas return an SPM object. Multi-term formulas return an
+<strong>SPMList</strong>.</p>
+<p><strong>Multivariate formula</strong>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">FF</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'Y ~ A * B + x'</span><span class="p">,</span> <span class="n">data</span> <span class="p">)</span>            <span class="c1"># Y: (J, Q, I)</span>
+<span class="n">FF</span> <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'Y ~ A + x'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">multivariate</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>   <span class="c1"># Y: (J, I), 0D</span>
+</pre></div>
+</div>
+<p>Responses with an extra dimension (e.g., (J, Q, I) for 1D data) are tested
+with Wilks’ lambda (as Rao’s F) with one pooled covariance (MANOVA, MANCOVA
+or multivariate regression). <code class="docutils literal notranslate"><span class="pre">subject</span></code> is not supported for vector
+responses. A (J, I) response is read as 1D univariate data unless
+<code class="docutils literal notranslate"><span class="pre">multivariate=True</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+<ul class="simple">
+<li><p><em>formula</em> — Model formula such as <code class="docutils literal notranslate"><span class="pre">'y</span> <span class="pre">~</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">x'</span></code></p></li>
+<li><p><em>data</em> — mapping from variable names to per-observation arrays</p></li>
+<li><p><em>subject</em> — Subject variable name in <code class="docutils literal notranslate"><span class="pre">data</span></code> (repeated-measures
+formulas)</p></li>
+<li><p><em>cov_model</em> — <code class="docutils literal notranslate"><span class="pre">'iid'</span></code> or <code class="docutils literal notranslate"><span class="pre">'unstructured'</span></code>. Default None uses the
+named design default (otherwise <code class="docutils literal notranslate"><span class="pre">'unstructured'</span></code> with factors and
+<code class="docutils literal notranslate"><span class="pre">'iid'</span></code> without).</p></li>
+<li class="deprecated-arg"><p><em>roi</em> — DEPRECATED (use <code class="docutils literal notranslate"><span class="pre">inference</span></code>)</p></li>
+<li><p><em>multivariate</em> — True to read a (J,I) response as 0D multivariate data</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Dimensions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><em>J</em> — number of observations</p></li>
+<li><p><em>Q</em> — number of domain nodes (1D data)</p></li>
+<li><p><em>I</em> — number of vector components</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+</dl>
+<ul class="simple">
+<li><p>An SPM (one term) or an <strong>SPMList</strong> (several terms)</p></li>
+</ul>
+<dl class="field-list">
+<dt class="field-odd">Example<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A formula on the R “ToothGrowth” dataset (2 x 3 design):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spm1d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">jikudata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span> <span class="o">=</span> <span class="n">jd</span><span class="o">.</span><span class="n">R_ToothGrowth</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">,</span> <span class="n">B</span>    <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">T</span>   <span class="c1"># (60,) arrays of factor labels</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span>    <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span> <span class="n">y</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">supp</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">dose</span><span class="o">=</span><span class="n">B</span> <span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spmi</span>    <span class="o">=</span> <span class="n">spm1d</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">formula</span><span class="p">(</span> <span class="s1">'y ~ supp * dose'</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">cov_model</span><span class="o">=</span><span class="s1">'iid'</span> <span class="p">)</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span> <span class="mf">0.05</span> <span class="p">)</span>  <span class="c1"># one pooled variance as in the classical ANOVA</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span> <span class="n">spmi</span> <span class="p">)</span>
+<span class="go">SPMiList</span>
+<span class="go">    STAT     : F</span>
+<span class="go">    fn_name  : formula</span>
+<span class="go">    formula  : y ~ supp * dose</span>
+<span class="go">    nfactors : 2</span>
+<span class="go">    neffects : 3</span>
+<span class="go">Effects</span>
+<span class="go">    supp       z=15.572   df=(1, 54)          p=&lt;0.001</span>
+<span class="go">    dose       z=92.000   df=(2, 54)          p=&lt;0.001</span>
+<span class="go">    supp:dose  z=4.107    df=(2, 54)          p=0.02186</span>
+</pre></div>
+</div>
+<p>The example datasets require the jiku-data package:
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;spm1d[data]&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="univariate.html#api-univariate-glm"><span class="std std-ref">GLM</span></a> section of the univariate procedures page describes the <code class="docutils literal notranslate"><span class="pre">glm</span></code> procedure, including its design-matrix form.</p></li>
+</ul>
+<br>
+<br>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multivariate.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multivariate procedures</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="spm1d_stats_c.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">spm1d.stats.c</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#terms">Terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">Outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeated-measures">Repeated measures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#t-tests-and-regression">t tests and regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anova">ANOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ancova">ANCOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multivariate-procedures">Multivariate procedures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#function">Function</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spm1d.stats.formula"><code class="docutils literal notranslate"><span class="pre">formula()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related">Related</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

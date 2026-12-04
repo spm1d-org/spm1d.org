@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spm1d.geom._smoothness &#8212; spm1d 0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/spm1d.css?v=0f29c7a0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=5f152624"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ccdb6887"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/spm1d/geom/_smoothness';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/theme-toggle.js?v=594a5f62"></script>
+    <script src="../../../_static/sidebar-nav.js?v=7664d3c6"></script>
+    <script src="../../../_static/toc-toggle.js?v=8eb41aeb"></script>
+    <script src="../../../_static/toc-scroll.js?v=f0973e1e"></script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="spm1d"/>
+    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="spm1d"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../new_features.html">New features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../updates/index.html">Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../start_here/index.html">Start here</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/first_analyses.html">First analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/googlecolab.html">New users: Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/jupyterlab.html">New users: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../start_here/migration.html">Migrating from 0.4 to 0.5</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../gallery/index.html">Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/new_features/index.html">New in 0.5</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/covariance_models.html">n-way RM-ANOVA with corrections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/ancova.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/manova.html">n-way MANOVA and MANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/cluster_plots.html">Cluster plot options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/formulas.html">Formulas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/effect_size.html">Effect sizes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/p_zmax.html">p-values for non-significant results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/inference_methods.html">Inference methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/normality.html">Normality tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/sphericity.html">Sphericity test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/roi.html">Regions of interest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/rng.html">Random datasets for any design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/saving.html">Saving and loading results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/new_features/mv_smoothness.html">Multivariate data smoothness estimates</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/t_tests/index.html">t tests</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest.html">One-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest2.html">Two-sample t test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/t_tests/ttest_paired.html">Paired t test</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/regression/index.html">Regression and ANCOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/regress.html">Linear regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/ancova_exam_scores.html">ANCOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/regression/random_effects.html">Random effects analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/anova/index.html">ANOVA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1.html">One-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova1rm.html">One-way repeated-measures ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova2.html">Two-way ANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/anova/anova3.html">Three-way ANOVA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/multivariate/index.html">Multivariate</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings.html">One-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/hotellings2.html">Two-sample Hotelling’s T²</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/manova1.html">One-way MANOVA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/multivariate/cca.html">Canonical correlation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../gallery/nonparametric/index.html">Nonparametric inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/permutation.html">Permutation inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nperm.html">How many permutations?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/nonnormal.html">When to use nonparametric inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../gallery/nonparametric/data2d.html">2D data</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../theory/index.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/registration.html">Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothing.html">Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/glm.html">General linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multivariate.html">Multivariate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/random_effects.html">Random effects analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/confidence_intervals.html">Confidence intervals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/effectsize.html">Effect sizes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/inference.html">Continuum-level inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/smoothness.html">Smoothness estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/directional.html">Directional hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/roi.html">Regions of interest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsignificant_results.html">Reporting p-values for non-significant results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/posthoc.html">Post hoc tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/normality.html">Normality tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/unequal_var.html">Unequal variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/eqvartest.html">Two-sample variance test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/nonsphericity.html">Non-sphericity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/multifactor_rm.html">Multi-factor repeated-measures designs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/data2d.html">2D data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/performance.html">spm1d Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../theory/references.html">References</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_functions.html">All functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/all_classes.html">All classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/classes.html">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/errors.html">Errors and warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/settings.html">Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/univariate.html">Univariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/multivariate.html">Multivariate procedures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/formulas.html">Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/spm1d_stats_c.html">spm1d.stats.c</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/prob.html">Probabilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/random_data.html">Random data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/io.html">Saving and loading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/misc.html">Miscellaneous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../addons.html">Add-ons</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../support.html">Support</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for spm1d.geom._smoothness</h1><div class="highlight"><pre>
+<span></span>
+<span class="sd">'''</span>
+<span class="sd">1D smoothness estimates (LKC and FWHM).</span>
+
+<span class="sd">References:</span>
+
+<span class="sd">Barnes GR, Ridgway GR, Flandin G, Woolrich M, Friston K (2013). Set-level</span>
+<span class="sd">threshold-free tests on the intrinsic volumes of SPMs. NeuroImage 68:133-40.</span>
+<span class="sd">https://doi.org/10.1016/j.neuroimage.2012.11.046</span>
+
+<span class="sd">Taylor JE, Worsley KJ (2007). Detecting sparse signals in random fields, with</span>
+<span class="sd">an application to brain mapping. Journal of the American Statistical</span>
+<span class="sd">Association 102(479):913-28. https://doi.org/10.1198/016214507000000815</span>
+<span class="sd">'''</span>
+
+<span class="c1"># Copyright (C) 2026  Todd Pataky</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span> <span class="n">_label</span> <span class="kn">import</span><span class="w"> </span><span class="nn">bwlabel</span>
+<span class="n">eps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span>
+<span class="n">_4log2</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SmoothnessEstimates</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Smoothness of a residual field (optionally restricted to a search region).</span>
+<span class="sd">    '''</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'taylor2007'</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">method</span>   <span class="o">=</span> <span class="n">method</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">e</span>        <span class="o">=</span> <span class="n">e</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">roi</span>      <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rpn</span>      <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># resels per interval as a (Q-1,) array if the method provides them, otherwise None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span>     <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lkc</span>      <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resels</span>   <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s1">'spm1d-v04'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">rpn</span>  <span class="o">=</span> <span class="n">resels_per_interval</span><span class="p">(</span> <span class="n">e</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_roi</span><span class="p">(</span> <span class="n">roi</span> <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">util</span><span class="o">.</span><span class="n">_rpr</span> <span class="kn">import</span><span class="w"> </span><span class="nn">DisplayParams</span>
+        <span class="n">dp</span>      <span class="o">=</span> <span class="n">DisplayParams</span><span class="p">(</span> <span class="bp">self</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add_header</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'J'</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'Q'</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'e'</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">fmt</span><span class="p">[</span><span class="s1">'array2shortstr'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'roi'</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">fmt</span><span class="p">[</span><span class="s1">'array2shortstr'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'fwhm'</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'</span><span class="si">%.3f</span><span class="s1">'</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'lkc'</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'</span><span class="si">%.3f</span><span class="s1">'</span> <span class="p">)</span>
+        <span class="n">dp</span><span class="o">.</span><span class="n">add</span><span class="p">(</span> <span class="s1">'resels'</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">fmt</span><span class="p">[</span><span class="s1">'resels2str'</span><span class="p">]</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">dp</span><span class="o">.</span><span class="n">asstr</span><span class="p">()</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roi</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rpn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>   <span class="c1"># legacy v0.4 behavior uses the whole-field FWHM with a region-masked node count</span>
+            <span class="n">_mv</span>         <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span>
+            <span class="n">_fwhm</span>       <span class="o">=</span> <span class="n">estimate_fwhm_mv</span> <span class="k">if</span> <span class="n">_mv</span> <span class="k">else</span> <span class="n">estimate_fwhm</span>
+            <span class="n">_counts</span>     <span class="o">=</span> <span class="n">resel_counts_mv</span>  <span class="k">if</span> <span class="n">_mv</span> <span class="k">else</span> <span class="n">resel_counts</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span>   <span class="o">=</span> <span class="n">_fwhm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span> <span class="p">):</span>
+                <span class="n">_raise_infinite_smoothness</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="n">roi</span> <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lkc</span>    <span class="o">=</span> <span class="n">fwhm2lkc</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">resels</span> <span class="o">=</span> <span class="n">_counts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">roi</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">b</span>           <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validity_mask</span><span class="p">(</span> <span class="n">roi</span> <span class="p">)</span>
+        <span class="n">ib</span>          <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="n">b</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="p">)</span>  <span class="c1"># intervals with both endpoints in the region</span>
+        <span class="n">nintervals</span>  <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">ib</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="p">)</span>                  <span class="c1"># == nNodes - nClusters</span>
+        <span class="n">nclusters</span>   <span class="o">=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">bwlabel</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">resels</span>      <span class="o">=</span> <span class="nb">float</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">rpn</span><span class="p">[</span><span class="n">ib</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">resels</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">_raise_infinite_smoothness</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="p">,</span> <span class="n">roi</span> <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resels</span> <span class="o">=</span> <span class="n">nclusters</span><span class="p">,</span> <span class="n">resels</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fwhm</span>   <span class="o">=</span> <span class="n">nintervals</span> <span class="o">/</span> <span class="n">resels</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lkc</span>    <span class="o">=</span> <span class="n">resels2lkc</span><span class="p">(</span> <span class="n">resels</span> <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validity_mask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roi</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        Nodes usable by the smoothness estimate.</span>
+<span class="sd">        '''</span>
+        <span class="n">isnan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">isnan</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="c1">#  A node is unusable if any component is NaN.</span>
+            <span class="n">isnan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span> <span class="n">isnan</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">isnan</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span>
+        <span class="n">b</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">isnan</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="n">b</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">roi</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span> <span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">as_roi</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roi</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''Copy restricted to ``roi``.'''</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
+        <span class="n">sm</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span> <span class="bp">self</span> <span class="p">)</span>
+        <span class="n">sm</span><span class="o">.</span><span class="n">set_roi</span><span class="p">(</span> <span class="n">roi</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">sm</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">J</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Q</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_roi</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roi</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">roi</span> <span class="o">=</span> <span class="n">roi</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_estimate</span><span class="p">(</span> <span class="n">roi</span> <span class="p">)</span>
+
+
+<span class="c1"># CONVERSION FUNCTIONS</span>
+
+<div class="viewcode-block" id="fwhm2lkc">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.fwhm2lkc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fwhm2lkc</span><span class="p">(</span><span class="n">fwhm</span><span class="p">,</span> <span class="n">Q</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Lipschitz-Killing curvature (LKC) of a 1D field of a given smoothness.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *fwhm* --- field smoothness in nodes</span>
+<span class="sd">    - *Q* --- number of field nodes</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - Field LKC</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.fwhm2lkc( 20, 101 ), 3 ) )</span>
+<span class="sd">        8.326</span>
+<span class="sd">    '''</span>
+    <span class="n">resels</span> <span class="o">=</span> <span class="p">(</span><span class="n">Q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">fwhm</span>     <span class="c1"># (Q-1) for point-based sampling, Q for element-based sampling</span>
+    <span class="k">return</span> <span class="n">resels2lkc</span><span class="p">(</span> <span class="n">resels</span> <span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_SPM1DError</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DError</span>
+    <span class="k">return</span> <span class="n">SPM1DError</span><span class="p">(</span> <span class="n">msg</span> <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">nodes_str</span><span class="p">(</span><span class="n">flags</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Location of flagged nodes for messages (e.g., "at node 41" or "at nodes 40</span>
+<span class="sd">    to 44").</span>
+<span class="sd">    '''</span>
+    <span class="n">flags</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">flags</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">flags</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">'in the data'</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span> <span class="n">flags</span> <span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">'at node </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span> <span class="nb">range</span><span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">idx</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="p">):</span>
+        <span class="k">return</span> <span class="s1">'at nodes </span><span class="si">%d</span><span class="s1"> to </span><span class="si">%d</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">idx</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="s1">'at nodes </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">idx</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">12</span> <span class="k">else</span> <span class="s1">'</span><span class="si">%s</span><span class="s1"> ... (</span><span class="si">%d</span><span class="s1"> nodes)'</span> <span class="o">%</span> <span class="p">(</span><span class="n">idx</span><span class="p">[:</span><span class="mi">12</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_flat_intervals</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Boolean (Q-1,) array: True for intervals with constant residuals.</span>
+<span class="sd">    '''</span>
+    <span class="n">e</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span> <span class="p">)</span>
+    <span class="n">d</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span> <span class="n">e</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span> <span class="p">)</span> <span class="p">)</span>
+    <span class="n">tol</span>   <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="n">eps</span> <span class="o">*</span> <span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">0.0</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">tol</span> <span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">)</span> <span class="p">)</span>   <span class="c1"># one flag per interval</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_raise_infinite_smoothness</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span> <span class="n">exceptions</span> <span class="kn">import</span><span class="w"> </span><span class="nn">SPM1DInfiniteSmoothnessError</span>
+    <span class="c1">#  Nodes where every residual is flat along the domain, i.e. both</span>
+    <span class="c1">#  neighboring intervals carry no change.</span>
+    <span class="n">flat</span>  <span class="o">=</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span>
+    <span class="n">const</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span> <span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span> <span class="p">)</span>
+    <span class="n">const</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">|=</span> <span class="n">flat</span>
+    <span class="n">const</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="o">|=</span> <span class="n">flat</span>
+    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">inside</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">getmaskarray</span><span class="p">(</span><span class="n">roi</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">isMaskedArray</span><span class="p">(</span><span class="n">roi</span><span class="p">)</span> <span class="k">else</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">roi</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span> <span class="p">)</span>
+        <span class="n">const</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="n">const</span><span class="p">,</span> <span class="o">~</span><span class="n">inside</span> <span class="p">)</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="n">nodes_str</span><span class="p">(</span> <span class="n">const</span> <span class="p">)</span> <span class="k">if</span> <span class="n">const</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="k">else</span> <span class="s1">'along the domain'</span>
+    <span class="k">raise</span> <span class="n">SPM1DInfiniteSmoothnessError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'The residuals are constant </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s1">. The smoothness is therefore infinite and a 1D '</span>
+        <span class="s1">'(random field theory) threshold cannot be computed. Convert the data to 0D '</span>
+        <span class="s1">'(one value per observation such as "y[:, 0]") and use the 0D form of the procedure.'</span> <span class="p">)</span>
+
+
+<div class="viewcode-block" id="lkc2resels">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.lkc2resels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lkc2resels</span><span class="p">(</span><span class="n">lkc</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Resel count of a field from its Lipschitz-Killing curvature (LKC).</span>
+
+<span class="sd">    Barnes et al. (2013) Eqn. 9: resels = (4 ln 2)^(-d/2) LKC.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *lkc* --- field LKC</span>
+<span class="sd">    - *d* --- field dimensionality (default 1)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - Field resel count</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.lkc2resels( 8.0 ), 3 ) )</span>
+<span class="sd">        4.804</span>
+<span class="sd">    '''</span>
+    <span class="k">return</span> <span class="n">_4log2</span> <span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">lkc</span></div>
+
+
+<div class="viewcode-block" id="lkc2fwhm">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.lkc2fwhm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lkc2fwhm</span><span class="p">(</span><span class="n">lkc</span><span class="p">,</span> <span class="n">Q</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Smoothness of a 1D field from its Lipschitz-Killing curvature (LKC).</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *lkc* --- field LKC</span>
+<span class="sd">    - *Q* --- number of field nodes</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - Field FWHM in nodes</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.lkc2fwhm( 5, 101 ), 3 ) )</span>
+<span class="sd">        33.302</span>
+<span class="sd">    '''</span>
+    <span class="n">resels</span> <span class="o">=</span> <span class="n">lkc2resels</span><span class="p">(</span><span class="n">lkc</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">Q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">resels</span>    <span class="c1"># (Q-1) for point-based sampling, Q for element-based sampling</span></div>
+
+
+<div class="viewcode-block" id="resels2lkc">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.resels2lkc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resels2lkc</span><span class="p">(</span><span class="n">resels</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Lipschitz-Killing curvature (LKC) of a field from its resel count.</span>
+
+<span class="sd">    Inverse of :func:`lkc2resels`.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *resels* --- field resel count</span>
+<span class="sd">    - *d* --- field dimensionality (default 1)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - Field LKC</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.resels2lkc( 5.0 ), 3 ) )</span>
+<span class="sd">        8.326</span>
+<span class="sd">    '''</span>
+    <span class="k">return</span> <span class="n">resels</span> <span class="o">/</span> <span class="p">(</span> <span class="n">_4log2</span> <span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="p">)</span></div>
+
+
+
+<span class="c1"># SMOOTHNESS ESTIMATION FUNCTIONS</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_fwhm_spm1d_v04</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Biased FWHM estimator from spm1d v0.4 (retained only for reproducing v0.4</span>
+<span class="sd">    results).</span>
+<span class="sd">    '''</span>
+    <span class="k">if</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>             <span class="c1"># flat residuals give infinite smoothness. The caller refuses that</span>
+    <span class="n">ssq</span>    <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">dy</span><span class="p">,</span><span class="n">dx</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>       <span class="c1"># gradient estimation (Method 2 from rft1d.geom)</span>
+    <span class="n">v</span>      <span class="o">=</span> <span class="p">(</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">v</span>     <span class="o">/=</span> <span class="p">(</span><span class="n">ssq</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>
+    <span class="c1"># ignore zero-variance nodes</span>
+    <span class="n">i</span>      <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="n">v</span>      <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span>
+    <span class="n">rpn</span>    <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span> <span class="n">v</span> <span class="o">/</span> <span class="n">_4log2</span> <span class="p">)</span>  <span class="c1"># resels per node</span>
+    <span class="n">m</span>      <span class="o">=</span> <span class="n">rpn</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">fwhm</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">m</span>      <span class="c1"># flat residuals give infinite smoothness. The caller refuses that</span>
+    <span class="k">return</span> <span class="n">fwhm</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_fwhm_kiebel1999</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    FWHM estimator of Kiebel et al. (1999) retained for comparison with the</span>
+<span class="sd">    default estimator.</span>
+
+<span class="sd">    r  : (J,Q) array of residuals</span>
+<span class="sd">    df : error degrees of freedom (default J - 1)</span>
+<span class="sd">    '''</span>
+    <span class="n">r</span>      <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span> <span class="n">r</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span> <span class="p">)</span>
+    <span class="n">J</span><span class="p">,</span> <span class="n">Q</span>   <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">nu</span>     <span class="o">=</span> <span class="p">(</span><span class="n">J</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">df</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span> <span class="n">df</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">nu</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'The Kiebel et al. (1999) estimator needs more than two error degrees of freedom; the given residuals have </span><span class="si">{</span><span class="n">nu</span><span class="si">}</span><span class="s1">.'</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="n">S</span>      <span class="o">=</span> <span class="n">_unit_columns</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span>                              <span class="c1"># eqn.13</span>
+    <span class="n">dS</span>     <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span> <span class="n">S</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">-</span> <span class="n">S</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="p">)</span>                  <span class="c1"># eqn.15, central differences at the interior nodes</span>
+    <span class="n">lam</span>    <span class="o">=</span> <span class="p">(</span> <span class="n">dS</span><span class="o">**</span><span class="mi">2</span> <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span> <span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="p">(</span><span class="n">nu</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">nu</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>   <span class="c1"># eqn.16</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">if</span> <span class="p">(</span><span class="n">lam</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span> <span class="n">_4log2</span> <span class="o">/</span> <span class="n">lam</span> <span class="p">)</span> <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unit_columns</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Residuals at each node divided by their norm. Constant nodes are set to</span>
+<span class="sd">    zero.</span>
+<span class="sd">    """</span>
+    <span class="n">d</span>   <span class="o">=</span> <span class="p">(</span><span class="n">e</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">**</span><span class="mf">0.5</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span> <span class="n">e</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="p">(</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lkc_per_interval_barnes2013</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Per-interval LKC contributions (Barnes et al. 2013 Eqns. 4-8)."""</span>
+    <span class="n">u</span>   <span class="o">=</span> <span class="n">_unit_columns</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span>             <span class="c1"># eqn.4</span>
+    <span class="n">dR</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>             <span class="c1"># eqn.7</span>
+    <span class="n">v</span>   <span class="o">=</span> <span class="p">(</span><span class="n">dR</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">**</span><span class="mf">0.5</span>       <span class="c1"># eqn.8</span>
+    <span class="n">v</span><span class="p">[</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span> <span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>        <span class="c1"># constant to within rounding and so no change</span>
+    <span class="k">return</span> <span class="n">v</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lkc_per_interval_taylor2007</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Per-interval LKC contributions (Taylor and Worsley 2007 Eqn. 6)."""</span>
+    <span class="n">u</span>   <span class="o">=</span> <span class="n">_unit_columns</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span>                     <span class="c1"># eqn.5</span>
+    <span class="n">d</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">v</span>   <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">**</span><span class="mf">0.5</span>
+    <span class="n">v</span><span class="p">[</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span> <span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># constant to within rounding and so no change</span>
+    <span class="k">return</span> <span class="n">v</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_lkc_barnes2013</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Lipschitz-Killing curvature (Barnes et al. 2013 Eqn. 9). Same result as</span>
+<span class="sd">    Taylor and Worsley (2007). Implemented as a check.</span>
+<span class="sd">    '''</span>
+    <span class="k">return</span> <span class="n">_lkc_per_interval_barnes2013</span><span class="p">(</span> <span class="n">r</span> <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>   <span class="c1"># eqn.9</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_lkc_taylor2007</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Lipschitz-Killing curvature (Taylor and Worsley 2007 Eqn. 6).</span>
+<span class="sd">    '''</span>
+    <span class="k">return</span> <span class="n">_lkc_per_interval_taylor2007</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>   <span class="c1"># eqn.6</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lkc_per_interval_mv_taylor2008</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Per-interval LKC contributions for multivariate residuals (Taylor and</span>
+<span class="sd">    Worsley 2008 Eqn. 18).</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_norm</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">**</span><span class="mf">0.5</span>
+    <span class="n">n</span>   <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>                             <span class="c1"># number of vector components</span>
+    <span class="n">v</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span> <span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1">#  All-zero residuals have no direction to normalize and contribute</span>
+        <span class="c1">#  nothing. Degenerate nodes inside the search region are refused at</span>
+        <span class="c1">#  inference.</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">_norm</span><span class="p">(</span> <span class="n">e</span><span class="p">[:,:,</span><span class="n">i</span><span class="p">]</span> <span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span> <span class="n">e</span><span class="p">[:,:,</span><span class="n">i</span><span class="p">],</span> <span class="n">d</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">e</span><span class="p">[:,:,</span><span class="n">i</span><span class="p">]),</span>
+                       <span class="n">where</span><span class="o">=</span><span class="p">(</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">)</span>           <span class="c1"># normalized residuals</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">v</span> <span class="o">+</span> <span class="n">_norm</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="p">)</span>      <span class="c1"># this component's contribution</span>
+    <span class="n">v</span><span class="p">[</span> <span class="n">_flat_intervals</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span> <span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># constant to within rounding and so no change</span>
+    <span class="k">return</span> <span class="n">v</span> <span class="o">/</span> <span class="n">n</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_estimate_lkc_mv_taylor2008</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Lipschitz-Killing curvature for multivariate residuals (Taylor and Worsley</span>
+<span class="sd">    2008 Eqn. 18).</span>
+
+<span class="sd">    Thank you to Fabian Telschow for helpful advice re: LKC estimates for</span>
+<span class="sd">    multivariate residuals.</span>
+<span class="sd">    '''</span>
+    <span class="k">return</span> <span class="n">_lkc_per_interval_mv_taylor2008</span><span class="p">(</span> <span class="n">e</span> <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>   <span class="c1"># eqn.18</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resels_per_interval</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'taylor2007'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Resels in each of the (Q-1) intervals between adjacent nodes.</span>
+
+<span class="sd">    r : (J,Q) array of residuals</span>
+<span class="sd">    '''</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="c1">#  Taylor &amp; Worsley (2008) is the only multivariate estimator.</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s1">'taylor2008'</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'Multivariate residuals (J,Q,I) have only one per-interval estimator, "taylor2008"; the given method is "</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s1">".'</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="n">lkc2resels</span><span class="p">(</span> <span class="n">_lkc_per_interval_mv_taylor2008</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'taylor2007'</span><span class="p">:</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">_lkc_per_interval_taylor2007</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'barnes2013'</span><span class="p">:</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">_lkc_per_interval_barnes2013</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'taylor2008'</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="s1">'"taylor2008" is the multivariate estimator and needs (J,Q,I) residuals. The given array is 2D. Use "taylor2007".'</span> <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'No per-interval form for method "</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s1">" ("kiebel1999" and "spm1d-v04" are whole-field estimators, available through estimate_fwhm only). "method" must be one of: ["taylor2007", "barnes2013"] for univariate residuals, or "taylor2008" for multivariate ones.'</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">lkc2resels</span><span class="p">(</span> <span class="n">v</span> <span class="p">)</span>
+
+
+<div class="viewcode-block" id="estimate_fwhm">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.estimate_fwhm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_fwhm</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'taylor2007'</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Estimate the FWHM (smoothness) of univariate residuals.</span>
+
+<span class="sd">    Methods:</span>
+
+<span class="sd">    - ``"taylor2007"`` (default): Lipschitz-Killing curvature estimator of</span>
+<span class="sd">      Taylor and Worsley (2007).</span>
+<span class="sd">    - ``"barnes2013"``: same estimator in the notation of Barnes et al. (2013).</span>
+<span class="sd">    - ``"kiebel1999"``: standardized-residual estimator of Kiebel et al. (1999)</span>
+<span class="sd">      Eqn. 16.</span>
+<span class="sd">    - ``"spm1d-v04"``: v0.4 estimator for reproducing v0.4 results.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *r* --- (J,Q) array of residuals with J observations and Q nodes</span>
+<span class="sd">    - *method* --- ``"taylor2007"`` (default), ``"barnes2013"``,</span>
+<span class="sd">      ``"kiebel1999"`` or ``"spm1d-v04"``</span>
+<span class="sd">    - *roi* --- (**"spm1d-v04" only**) (Q,) boolean search region array</span>
+<span class="sd">      (default None: whole domain)</span>
+<span class="sd">    - *df* --- (**"kiebel1999" only**) error degrees of freedom (default None:</span>
+<span class="sd">      J - 1)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - FWHM in nodes (float)</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Smoothness of the residuals of a one-sample t test on ten simulated</span>
+<span class="sd">        responses from Pataky et al. (2015).</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; y = jd.SimulatedPataky2015b().y  # (10,101) array</span>
+<span class="sd">        &gt;&gt;&gt; t = spm1d.stats.ttest( y, 0 )</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.estimate_fwhm( t.residuals ), 3 ) )</span>
+<span class="sd">        26.915</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+
+<span class="sd">    :Note:</span>
+
+<span class="sd">    - Taylor JE, Worsley KJ (2007). Detecting sparse signals in random fields,</span>
+<span class="sd">      with an application to brain mapping. Journal of the American Statistical</span>
+<span class="sd">      Association 102:913-928.</span>
+<span class="sd">    - Barnes GR, Ridgway GR, Flandin G, Woolrich M, Friston K (2013). Set-level</span>
+<span class="sd">      threshold-free tests on the intrinsic volumes of SPMs. NeuroImage</span>
+<span class="sd">      68:133-140.</span>
+<span class="sd">    - Kiebel SJ, Poline JB, Friston KJ, Holmes AP, Worsley KJ (1999). Robust</span>
+<span class="sd">      smoothness estimation in statistical parametric maps using standardized</span>
+<span class="sd">      residuals from the general linear model. NeuroImage 10:756-766.</span>
+<span class="sd">      https://doi.org/10.1006/nimg.1999.0508</span>
+<span class="sd">    '''</span>
+
+    <span class="k">if</span> <span class="n">method</span><span class="o">==</span><span class="s1">'spm1d-v04'</span><span class="p">:</span>
+        <span class="n">fwhm</span> <span class="o">=</span> <span class="n">_estimate_fwhm_spm1d_v04</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">roi</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'barnes2013'</span><span class="p">:</span>
+        <span class="n">lkc</span>  <span class="o">=</span> <span class="n">_estimate_lkc_barnes2013</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">fwhm</span> <span class="o">=</span> <span class="n">lkc2fwhm</span><span class="p">(</span> <span class="n">lkc</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'taylor2007'</span><span class="p">:</span>
+        <span class="n">lkc</span>  <span class="o">=</span> <span class="n">_estimate_lkc_taylor2007</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">fwhm</span> <span class="o">=</span> <span class="n">lkc2fwhm</span><span class="p">(</span> <span class="n">lkc</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'kiebel1999'</span><span class="p">:</span>
+        <span class="n">fwhm</span> <span class="o">=</span> <span class="n">_estimate_fwhm_kiebel1999</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'Unknown method: "</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s1">". "method" must be one of: ["taylor2007", "barnes2013", "kiebel1999", "spm1d-v04"]'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fwhm</span></div>
+
+
+
+<div class="viewcode-block" id="estimate_fwhm_mv">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.estimate_fwhm_mv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_fwhm_mv</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'taylor2008'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Estimate the FWHM (smoothness) of multivariate residuals.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *r* --- (J,Q,I) residual array</span>
+<span class="sd">    - *method* --- ``"taylor2008"`` (default) or ``"spm1d-v04"``</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - FWHM in nodes (float)</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Smoothness of the residuals of a one-sample Hotelling's T2 test on the</span>
+<span class="sd">        Dorn et al. (2012) dataset.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; y = jd.Dorn2012().y  # (8,100,3) array</span>
+<span class="sd">        &gt;&gt;&gt; h = spm1d.stats.hotellings( y )</span>
+<span class="sd">        &gt;&gt;&gt; print( round( spm1d.geom.estimate_fwhm_mv( h.residuals ), 3 ) )</span>
+<span class="sd">        13.599</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+<span class="sd">    '''</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'taylor2008'</span><span class="p">:</span>
+        <span class="n">lkc</span>  <span class="o">=</span> <span class="n">_estimate_lkc_mv_taylor2008</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">fwhm</span> <span class="o">=</span> <span class="n">lkc2fwhm</span><span class="p">(</span> <span class="n">lkc</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'spm1d-v04'</span><span class="p">:</span>  <span class="c1"># the v0.4 estimator, kept for comparison</span>
+        <span class="n">fwhm</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>   <span class="p">[</span><span class="n">estimate_fwhm</span><span class="p">(</span><span class="n">r</span><span class="p">[:,:,</span><span class="n">i</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s1">'spm1d-v04'</span><span class="p">)</span>  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])]</span>   <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SPM1DError</span><span class="p">(</span> <span class="sa">f</span><span class="s1">'Unknown method: "</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s1">". "method" must be one of: ["taylor2008", "spm1d-v04"]'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fwhm</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resel_counts</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">fwhm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">element_based</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Resel counts for continuous unbroken fields (modified from</span>
+<span class="sd">    rft1d.geom.resel_counts).</span>
+<span class="sd">    '''</span>
+    <span class="k">if</span> <span class="n">R</span><span class="o">.</span><span class="n">ndim</span><span class="o">==</span><span class="mi">2</span><span class="p">:</span>
+        <span class="n">b</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">R</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">b</span>     <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">R</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">nNodes</span>    <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">nClusters</span> <span class="o">=</span> <span class="n">bwlabel</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">element_based</span><span class="p">:</span>
+        <span class="n">resels</span>    <span class="o">=</span> <span class="n">nClusters</span><span class="p">,</span>  <span class="nb">float</span><span class="p">(</span><span class="n">nNodes</span><span class="p">)</span><span class="o">/</span><span class="n">fwhm</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">resels</span>    <span class="o">=</span> <span class="n">nClusters</span><span class="p">,</span>  <span class="nb">float</span><span class="p">(</span><span class="n">nNodes</span><span class="o">-</span><span class="n">nClusters</span><span class="p">)</span><span class="o">/</span><span class="n">fwhm</span>
+    <span class="k">return</span> <span class="n">resels</span>
+
+
+<div class="viewcode-block" id="resel_counts">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.resel_counts">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resel_counts</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">fwhm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">element_based</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Resolution element (resel) counts of a search domain.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *r* --- (J,Q) residual array (NaN: nodes without observations) or (Q,)</span>
+<span class="sd">      boolean mask (True: excluded nodes)</span>
+<span class="sd">    - *fwhm* --- residual smoothness in nodes (default 1)</span>
+<span class="sd">    - *element_based* --- if True, count inter-node elements instead of nodes</span>
+<span class="sd">      (default False)</span>
+<span class="sd">    - *roi* --- (Q,) boolean search region array (default None: whole domain)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - *resels0* --- search domain Euler characteristic</span>
+<span class="sd">    - *resels1* --- search domain length in FWHM units</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Resel counts of the residuals of a one-sample t test on ten simulated</span>
+<span class="sd">        responses from Pataky et al. (2015) for the whole domain and for a</span>
+<span class="sd">        region of interest.</span>
+
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; y = jd.SimulatedPataky2015b().y  # (10,101) array</span>
+<span class="sd">        &gt;&gt;&gt; t = spm1d.stats.ttest( y, 0 )</span>
+<span class="sd">        &gt;&gt;&gt; r0, r1 = spm1d.geom.resel_counts( t.residuals, fwhm=t.fwhm )</span>
+<span class="sd">        &gt;&gt;&gt; print( r0, round( r1, 3 ) )</span>
+<span class="sd">        1 3.715</span>
+<span class="sd">        &gt;&gt;&gt; roi = np.zeros( 101, dtype=bool )</span>
+<span class="sd">        &gt;&gt;&gt; roi[20:60] = True</span>
+<span class="sd">        &gt;&gt;&gt; r0, r1 = spm1d.geom.resel_counts( t.residuals, fwhm=t.fwhm, roi=roi )</span>
+<span class="sd">        &gt;&gt;&gt; print( r0, round( r1, 3 ) )</span>
+<span class="sd">        1 1.449</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+<span class="sd">    '''</span>
+    <span class="c1"># binary search area, False meaning masked</span>
+    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="c1"># continuous unbroken case</span>
+        <span class="n">resels</span> <span class="o">=</span> <span class="n">_resel_counts</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">fwhm</span><span class="p">,</span> <span class="n">element_based</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">b</span>      <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>            <span class="c1"># node is True if nan</span>
+        <span class="n">b</span>      <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">roi</span><span class="p">)</span>  <span class="c1"># node is True if (in roi) and (not nan)</span>
+        <span class="n">mask</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>                       <span class="c1"># True for masked-out regions</span>
+        <span class="n">resels</span> <span class="o">=</span> <span class="n">resel_counts</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="n">fwhm</span><span class="p">,</span> <span class="n">element_based</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">resels</span></div>
+
+
+
+<div class="viewcode-block" id="resel_counts_mv">
+<a class="viewcode-back" href="../../../api/misc.html#spm1d.geom.resel_counts_mv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resel_counts_mv</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">fwhm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">element_based</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    Resolution element (resel) counts of a search domain from multivariate</span>
+<span class="sd">    residuals.</span>
+
+<span class="sd">    :Parameters:</span>
+
+<span class="sd">    - *r* --- (J,Q,I) residual array (nodes with all-zero residuals are</span>
+<span class="sd">      excluded)</span>
+<span class="sd">    - *fwhm* --- residual smoothness in nodes (default 1)</span>
+<span class="sd">    - *element_based* --- if True, count inter-node elements instead of nodes</span>
+<span class="sd">      (default False)</span>
+<span class="sd">    - *roi* --- (Q,) boolean search region array (default None: whole domain)</span>
+
+<span class="sd">    :Returns:</span>
+
+<span class="sd">    - *resels0* --- search domain Euler characteristic</span>
+<span class="sd">    - *resels1* --- search domain length in FWHM units</span>
+
+<span class="sd">    :Example:</span>
+
+<span class="sd">        Resel counts of the residuals of a one-sample Hotelling's T2 test on</span>
+<span class="sd">        the Dorn et al. (2012) dataset.</span>
+
+<span class="sd">        &gt;&gt;&gt; import spm1d</span>
+<span class="sd">        &gt;&gt;&gt; import jikudata as jd</span>
+<span class="sd">        &gt;&gt;&gt; y = jd.Dorn2012().y  # (8,100,3) array</span>
+<span class="sd">        &gt;&gt;&gt; h = spm1d.stats.hotellings( y )</span>
+<span class="sd">        &gt;&gt;&gt; r0, r1 = spm1d.geom.resel_counts_mv( h.residuals, fwhm=h.fwhm )</span>
+<span class="sd">        &gt;&gt;&gt; print( r0, round( r1, 3 ) )</span>
+<span class="sd">        1 7.28</span>
+
+<span class="sd">        The example datasets require the jiku-data package:</span>
+<span class="sd">        ``pip install "spm1d[data]"``.</span>
+<span class="sd">    '''</span>
+    <span class="n">b</span>            <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># False indicates no observations at that node</span>
+    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">b</span>      <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">roi</span><span class="p">)</span>  <span class="c1"># node is True if in the ROI and not NaN</span>
+    <span class="n">mask</span>       <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_not</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>                       <span class="c1"># True for masked-out regions</span>
+    <span class="n">resels</span>     <span class="o">=</span> <span class="n">resel_counts</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="n">fwhm</span><span class="p">,</span> <span class="n">element_based</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">resels</span></div>
+
+
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Todd Pataky.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
