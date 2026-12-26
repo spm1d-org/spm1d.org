@@ -9,7 +9,7 @@ name: deploy
 #  A child signals a new build with a repository_dispatch event of type
 #  docs-updated and client_payload {"child": "<name>", "run_id": "<run id>"}.
 #
-#  It also runs daily, to refresh the code contributors list
+#  It also runs weekly, to refresh the code contributors list
 #  (scripts/contributors.py), which is stored on fetched-html too.
 
 on:
@@ -19,7 +19,7 @@ on:
     types: [ docs-updated ]
   workflow_dispatch:
   schedule:
-    - cron: '30 2 * * *'
+    - cron: '30 2 * * 1'
 
 permissions:
   contents: write
